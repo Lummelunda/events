@@ -22,7 +22,8 @@ td, th { text-align: left; vertical-align: top; border-bottom: 1px solid #ccd5ce
 .later-events { display: table; width: 100%; line-height: 1.45 }
 .later-events th:first-child { width: 33% }
 .later-events :is(td, th):nth-child(2) { white-space: nowrap; width: 1%; padding-inline: 1em }
-@media screen and (max-width: 40rem) {
+main { container-type: inline-size }
+@container (max-width: 40rem) {
   .later-events, .later-events tbody { display: block }
   .later-events thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
   .later-events tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45em 1em;
@@ -35,8 +36,380 @@ main { overflow-wrap: anywhere }
 @media screen { article { display: none } article:target { display: block }
 main:has(article:target) #index { display: none } }
 @media print { body { background: white } article { break-before: page } nav { display: none } }
+:root {
+  --bg: #f5f4ed;
+  --surface: #faf9f4;
+  --surface-alt: #efede4;
+  --surface-muted: #e6e3d7;
+  --border: #ccd5ce;
+  --border-strong: #9aaca7;
+  --weekend-tint: rgba(23, 47, 54, 0.032);
+  --accent: #005f64;
+  --accent-hover: #00494d;
+  --accent-secondary: #44867b;
+  --focus: #bd7500;
+  --text: #172f36;
+  --muted: #52686b;
+}
+
+@media screen {
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.app-layout {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.calendar-pane {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--border);
+}
+
+.pane-resizer {
+  flex: 0 0 6px;
+  cursor: col-resize;
+  background: var(--surface-alt);
+  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.pane-resizer:hover,
+.pane-resizer.dragging {
+  background: var(--accent-secondary);
+}
+
+.events-pane {
+  flex: 0 0 42%;
+  min-width: 300px;
+  max-width: 68%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.app-layout.index-hidden .pane-resizer,
+.app-layout.index-hidden .events-pane,
+.app-layout.calendar-hidden .calendar-pane,
+.app-layout.calendar-hidden .pane-resizer {
+  display: none;
+}
+
+.app-layout.calendar-hidden .events-pane {
+  flex: 1 1 0 !important;
+  max-width: none;
+}
+
+.events-pane-bar,
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.events-pane main {
+  overflow: auto;
+  min-height: 0;
+  padding: 1rem clamp(1rem, 3vw, 3rem) 4rem;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg);
+}
+
+/* Sticky top navigation & weekday bar */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 1px 4px rgba(23, 47, 54, 0.06);
+}
+
+.pane-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+
+.pane-toggle-btn:hover,
+.pane-toggle-btn:focus-visible {
+  text-decoration: underline;
+}
+
+.pane-toggle-btn:focus-visible,
+.event-bar:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.weekday-header div {
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+}
+
+/* Continuous full-width calendar container */
+.calendar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+}
+
+/* Each week is a relative container with background day cells + spanning event tracks */
+.week-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  align-content: start;
+  min-height: 118px;
+  background: var(--border);
+  column-gap: 1px;
+}
+
+/* Background layer of 7 day cells */
+.week-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  z-index: 1;
+}
+
+.day-bg {
+  position: relative;
+}
+
+.day-bg.month-even { background: var(--surface); }
+.day-bg.month-odd  { background: var(--surface-alt); }
+
+.day-bg.weekend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--weekend-tint);
+  pointer-events: none;
+}
+
+/* Top row of each week holds the day numbers & month badges */
+.day-label-cell {
+  grid-row: 1;
+  z-index: 2;
+  padding: 0.4rem 0.5rem 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.day-number {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+
+.day-label-cell.today .day-number {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.month-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--text);
+  padding: 0.14rem 0.48rem;
+  border-radius: 3px;
+}
+
+/* Event bars placed in grid rows 2+ */
+.event-bar {
+  z-index: 3;
+  align-self: start;
+  display: block;
+  text-decoration: none;
+  height: 22px;
+  line-height: 20px;
+  margin: 2px 4px;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(23, 47, 54, 0.14);
+  border-radius: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s, transform 0.1s;
+}
+
+.event-bar:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  z-index: 5;
+}
+
+.event-bar.cont-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none;
+  margin-left: 0;
+}
+
+.event-bar.cont-right {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+  margin-right: 0;
+}
+
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .calendar-pane {
+    flex: 1 1 56%;
+    height: auto;
+  }
+  .pane-resizer {
+    display: none;
+  }
+  .events-pane {
+    flex: 0 0 44% !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    border-top: 1px solid var(--border-strong);
+  }
+  .app-layout.calendar-hidden .events-pane {
+    border-top: none;
+  }
+  .event-bar { font-size: 0.68rem; height: 20px; line-height: 18px; padding: 0 0.3rem; }
+}
+
+.events-pane { min-height: 0 }
+.pane-resizer { touch-action: none }
+.calendar-pane { container-type: inline-size }
+.week-row { grid-auto-flow: row dense; padding-bottom: 6px }
+.day-label-cell { flex-wrap: wrap; padding-inline: 2px }
+.month-badge { text-align: center; padding-inline: 2px }
+.permalink:target { background: #ffe4a3 }
+@container (max-width: 520px) {
+  .weekday-header div { padding-inline: 0 }
+  .month-badge { font-size: .6rem }
+  .event-bar { margin-inline: 1px; padding-inline: 2px }
+}
+}
+@media print {
+  .calendar-pane, .pane-resizer, .events-pane-bar { display: none }
+}
 </style></head>
-<body><main><section id="index"><h1>Event index</h1>
+<body><div id="appLayout" class="app-layout">
+  <div id="calendarPane" class="calendar-pane">
+    <!-- Sticky Toolbar & Weekday Header -->
+    <div class="sticky-top">
+      <div class="toolbar">
+        <span>Event calendar</span>
+        <button id="toggleCalendarBtn" class="pane-toggle-btn" type="button" aria-expanded="true">Hide calendar</button>
+      </div>
+      <div class="weekday-header">
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+        <div>Sun</div>
+      </div>
+    </div>
+
+    <!-- Continuous Calendar Grid -->
+    <div class="calendar"><div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2026-12-28" style="grid-column:1"><span class="day-number">28</span></div><div class="day-label-cell" id="day-2026-12-29" style="grid-column:2"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2026-12-30" style="grid-column:3"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2026-12-31" style="grid-column:4"><span class="day-number">31</span></div><div class="day-label-cell" id="day-2027-01-01" style="grid-column:5"><span class="day-number">1</span><span class="month-badge">Jan 2027</span></div><div class="day-label-cell" id="day-2027-01-02" style="grid-column:6"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-01-03" style="grid-column:7"><span class="day-number">3</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-04" style="grid-column:1"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-01-05" style="grid-column:2"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-01-06" style="grid-column:3"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-01-07" style="grid-column:4"><span class="day-number">7</span></div><div class="day-label-cell" id="day-2027-01-08" style="grid-column:5"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-01-09" style="grid-column:6"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-01-10" style="grid-column:7"><span class="day-number">10</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-11" style="grid-column:1"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-01-12" style="grid-column:2"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-01-13" style="grid-column:3"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-01-14" style="grid-column:4"><span class="day-number">14</span></div><div class="day-label-cell" id="day-2027-01-15" style="grid-column:5"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-01-16" style="grid-column:6"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-01-17" style="grid-column:7"><span class="day-number">17</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-18" style="grid-column:1"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2027-01-19" style="grid-column:2"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-01-20" style="grid-column:3"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-01-21" style="grid-column:4"><span class="day-number">21</span></div><div class="day-label-cell" id="day-2027-01-22" style="grid-column:5"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-01-23" style="grid-column:6"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-01-24" style="grid-column:7"><span class="day-number">24</span></div><a class="event-bar" href="#event-defenceiq_events-internationalarmouredvehicles" title="International Armoured Vehicles (IAV) 2027 (2027-01-19 to 2027-01-21)" aria-label="International Armoured Vehicles (IAV) 2027 (2027-01-19 to 2027-01-21)" style="grid-column:2/5;background:#7BB8B1">International Armoured Vehicles (IAV) 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-25" style="grid-column:1"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2027-01-26" style="grid-column:2"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-01-27" style="grid-column:3"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-01-28" style="grid-column:4"><span class="day-number">28</span></div><div class="day-label-cell" id="day-2027-01-29" style="grid-column:5"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2027-01-30" style="grid-column:6"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2027-01-31" style="grid-column:7"><span class="day-number">31</span></div><a class="event-bar" href="#event-smgconferences_defence_uk_conference_maritime-reconnaissance" title="Maritime Reconnaissance and Surveillance Technology (2027-01-26 to 2027-01-27)" aria-label="Maritime Reconnaissance and Surveillance Technology (2027-01-26 to 2027-01-27)" style="grid-column:2/4;background:#83B4D1">Maritime Reconnaissance and Surveillance Technology</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-01" style="grid-column:1"><span class="day-number">1</span><span class="month-badge">Feb 2027</span></div><div class="day-label-cell" id="day-2027-02-02" style="grid-column:2"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-02-03" style="grid-column:3"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-02-04" style="grid-column:4"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-02-05" style="grid-column:5"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-02-06" style="grid-column:6"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-02-07" style="grid-column:7"><span class="day-number">7</span></div><a class="event-bar" href="#event-defenceinwest" title="Defence in West 2027 (2027-02-03 to 2027-02-05)" aria-label="Defence in West 2027 (2027-02-03 to 2027-02-05)" style="grid-column:3/6;background:#E8A677">Defence in West 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-08" style="grid-column:1"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-02-09" style="grid-column:2"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-02-10" style="grid-column:3"><span class="day-number">10</span></div><div class="day-label-cell" id="day-2027-02-11" style="grid-column:4"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-02-12" style="grid-column:5"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-02-13" style="grid-column:6"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-02-14" style="grid-column:7"><span class="day-number">14</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-15" style="grid-column:1"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-02-16" style="grid-column:2"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-02-17" style="grid-column:3"><span class="day-number">17</span></div><div class="day-label-cell" id="day-2027-02-18" style="grid-column:4"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2027-02-19" style="grid-column:5"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-02-20" style="grid-column:6"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-02-21" style="grid-column:7"><span class="day-number">21</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-22" style="grid-column:1"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-02-23" style="grid-column:2"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-02-24" style="grid-column:3"><span class="day-number">24</span></div><div class="day-label-cell" id="day-2027-02-25" style="grid-column:4"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2027-02-26" style="grid-column:5"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-02-27" style="grid-column:6"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-02-28" style="grid-column:7"><span class="day-number">28</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-03-01" style="grid-column:1"><span class="day-number">1</span><span class="month-badge">Mar 2027</span></div><div class="day-label-cell" id="day-2027-03-02" style="grid-column:2"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-03-03" style="grid-column:3"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-03-04" style="grid-column:4"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-03-05" style="grid-column:5"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-03-06" style="grid-column:6"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-03-07" style="grid-column:7"><span class="day-number">7</span></div><a class="event-bar" href="#event-enforcetac_en" title="Enforce Tac 2027 (2027-03-01 to 2027-03-03)" aria-label="Enforce Tac 2027 (2027-03-01 to 2027-03-03)" style="grid-column:1/4;background:#8ABA69">Enforce Tac 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-03-08" style="grid-column:1"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-03-09" style="grid-column:2"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-03-10" style="grid-column:3"><span class="day-number">10</span></div><div class="day-label-cell" id="day-2027-03-11" style="grid-column:4"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-03-12" style="grid-column:5"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-03-13" style="grid-column:6"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-03-14" style="grid-column:7"><span class="day-number">14</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-03-15" style="grid-column:1"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-03-16" style="grid-column:2"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-03-17" style="grid-column:3"><span class="day-number">17</span></div><div class="day-label-cell" id="day-2027-03-18" style="grid-column:4"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2027-03-19" style="grid-column:5"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-03-20" style="grid-column:6"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-03-21" style="grid-column:7"><span class="day-number">21</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-03-22" style="grid-column:1"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-03-23" style="grid-column:2"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-03-24" style="grid-column:3"><span class="day-number">24</span></div><div class="day-label-cell" id="day-2027-03-25" style="grid-column:4"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2027-03-26" style="grid-column:5"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-03-27" style="grid-column:6"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-03-28" style="grid-column:7"><span class="day-number">28</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-03-29" style="grid-column:1"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2027-03-30" style="grid-column:2"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2027-03-31" style="grid-column:3"><span class="day-number">31</span></div><div class="day-label-cell" id="day-2027-04-01" style="grid-column:4"><span class="day-number">1</span><span class="month-badge">Apr 2027</span></div><div class="day-label-cell" id="day-2027-04-02" style="grid-column:5"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-04-03" style="grid-column:6"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-04-04" style="grid-column:7"><span class="day-number">4</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-04-05" style="grid-column:1"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-04-06" style="grid-column:2"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-04-07" style="grid-column:3"><span class="day-number">7</span></div><div class="day-label-cell" id="day-2027-04-08" style="grid-column:4"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-04-09" style="grid-column:5"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-04-10" style="grid-column:6"><span class="day-number">10</span></div><div class="day-label-cell" id="day-2027-04-11" style="grid-column:7"><span class="day-number">11</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-04-12" style="grid-column:1"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-04-13" style="grid-column:2"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-04-14" style="grid-column:3"><span class="day-number">14</span></div><div class="day-label-cell" id="day-2027-04-15" style="grid-column:4"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-04-16" style="grid-column:5"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-04-17" style="grid-column:6"><span class="day-number">17</span></div><div class="day-label-cell" id="day-2027-04-18" style="grid-column:7"><span class="day-number">18</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-04-19" style="grid-column:1"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-04-20" style="grid-column:2"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-04-21" style="grid-column:3"><span class="day-number">21</span></div><div class="day-label-cell" id="day-2027-04-22" style="grid-column:4"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-04-23" style="grid-column:5"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-04-24" style="grid-column:6"><span class="day-number">24</span></div><div class="day-label-cell" id="day-2027-04-25" style="grid-column:7"><span class="day-number">25</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-04-26" style="grid-column:1"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-04-27" style="grid-column:2"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-04-28" style="grid-column:3"><span class="day-number">28</span></div><div class="day-label-cell" id="day-2027-04-29" style="grid-column:4"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2027-04-30" style="grid-column:5"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2027-05-01" style="grid-column:6"><span class="day-number">1</span><span class="month-badge">May 2027</span></div><div class="day-label-cell" id="day-2027-05-02" style="grid-column:7"><span class="day-number">2</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-05-03" style="grid-column:1"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-05-04" style="grid-column:2"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-05-05" style="grid-column:3"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-05-06" style="grid-column:4"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-05-07" style="grid-column:5"><span class="day-number">7</span></div><div class="day-label-cell" id="day-2027-05-08" style="grid-column:6"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-05-09" style="grid-column:7"><span class="day-number">9</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-05-10" style="grid-column:1"><span class="day-number">10</span></div><div class="day-label-cell" id="day-2027-05-11" style="grid-column:2"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-05-12" style="grid-column:3"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-05-13" style="grid-column:4"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-05-14" style="grid-column:5"><span class="day-number">14</span></div><div class="day-label-cell" id="day-2027-05-15" style="grid-column:6"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-05-16" style="grid-column:7"><span class="day-number">16</span></div><a class="event-bar" href="#event-itec" title="ITEC 2027 — International Training Technology Exhibition and Conference (2027-05-11 to 2027-05-13)" aria-label="ITEC 2027 — International Training Technology Exhibition and Conference (2027-05-11 to 2027-05-13)" style="grid-column:2/5;background:#A9AFD6">ITEC 2027 — International Training Technology Exhibition and Conference</a></div></div>
+  </div>
+
+  <div id="paneResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize event index panel"></div>
+
+  <div class="events-pane" aria-label="Event index">
+    <div class="events-pane-bar">
+      <span>Event index</span>
+      <button id="toggleIndexBtn" class="pane-toggle-btn" type="button" aria-expanded="true">Hide index</button>
+    </div>
+    <main><section id="index"><h1>Event index</h1>
 <h3><a class="permalink" id="event-defenceiq_events-internationalarmouredvehicles" href="#event-defenceiq_events-internationalarmouredvehicles">International Armoured Vehicles (IAV) 2027</a></h3>
 <p><img alt="Fit: Medium" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MiIgaGVpZ2h0PSIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNZWRpdW0iPgogIDxyZWN0IHdpZHRoPSI3MiIgaGVpZ2h0PSIyMiIgZmlsbD0iI0U2QkM1OSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iMTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJWZXJkYW5hLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzAwMCI+TWVkaXVtPC90ZXh0Pgo8L3N2Zz4K"></p>
 <p>A three-day, British Army-partnered conference and exhibition positioning armoured vehicle capability across firepower, protection, emerging technology and sustainment.</p>
@@ -693,4 +1066,83 @@ main:has(article:target) #index { display: none } }
 <li>Audience seniority and geographic mix for 2027 not disclosed; 2026 headcount (~26,500) is a prior-year proxy only.</li>
 <li>Named commercial contacts for exhibiting and sponsorship not disclosed; only VisitorService and Conference contacts are published.</li>
 </ul>
-<nav><a href="#index">← Event index</a></nav></article></main></body></html>
+<nav><a href="#index">← Event index</a></nav></article></main>
+  </div>
+</div>
+<script>
+  const appLayoutEl = document.getElementById("appLayout");
+  const toggleIndexBtn = document.getElementById("toggleIndexBtn");
+  const toggleCalendarBtn = document.getElementById("toggleCalendarBtn");
+  const paneResizer = document.getElementById("paneResizer");
+  const eventsPaneEl = document.querySelector(".events-pane");
+  // Toggle side-by-side panes: each pane's Hide button hides itself, and the remaining bar shows a Show button
+  function updatePaneButtons() {
+    const indexHidden = appLayoutEl.classList.contains("index-hidden");
+    const calendarHidden = appLayoutEl.classList.contains("calendar-hidden");
+
+    toggleCalendarBtn.textContent = indexHidden ? "Show index" : "Hide calendar";
+    toggleCalendarBtn.setAttribute("aria-expanded", String(!indexHidden));
+
+    toggleIndexBtn.textContent = calendarHidden ? "Show calendar" : "Hide index";
+    toggleIndexBtn.setAttribute("aria-expanded", String(!calendarHidden));
+  }
+
+  toggleCalendarBtn.addEventListener("click", () => {
+    if (appLayoutEl.classList.contains("index-hidden")) {
+      appLayoutEl.classList.remove("index-hidden");
+    } else {
+      appLayoutEl.classList.add("calendar-hidden");
+    }
+    updatePaneButtons();
+  });
+
+  toggleIndexBtn.addEventListener("click", () => {
+    if (appLayoutEl.classList.contains("calendar-hidden")) {
+      appLayoutEl.classList.remove("calendar-hidden");
+    } else {
+      appLayoutEl.classList.add("index-hidden");
+    }
+    updatePaneButtons();
+  });
+
+  // Drag to resize split panes
+  paneResizer.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    paneResizer.classList.add("dragging");
+    const startX = e.clientX;
+    const startWidth = eventsPaneEl.getBoundingClientRect().width;
+    const totalWidth = appLayoutEl.getBoundingClientRect().width;
+
+    const onMove = (moveEvent) => {
+      const delta = startX - moveEvent.clientX;
+      const nextWidth = Math.min(Math.max(startWidth + delta, 300), totalWidth * 0.68);
+      eventsPaneEl.style.flexBasis = nextWidth + "px";
+    };
+
+    const onUp = () => {
+      paneResizer.classList.remove("dragging");
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  });
+
+  function revealIndex() {
+    appLayoutEl.classList.remove("index-hidden");
+    updatePaneButtons();
+  }
+
+  // Reveal the target before native fragment navigation, including repeated clicks.
+  document.querySelector(".calendar").addEventListener("click", event => {
+    if (event.target.closest(".event-bar")) revealIndex();
+  });
+  window.addEventListener("hashchange", revealIndex);
+  const today = new Date();
+  const localDate = new Date(today - today.getTimezoneOffset() * 60000);
+  document.getElementById("day-" + localDate.toISOString().slice(0, 10))?.classList.add("today");
+</script>
+</body></html>
