@@ -445,4 +445,24 @@ DESCRIPTION:Consider (medium confidence). Security & Policing 2027 is a fre
  ts/#profile-securityandpolicing_co_uk\nWebsite: http://www.securityandpoli
  cing.co.uk/partners
 END:VEVENT
+BEGIN:VEVENT
+UID:xponential_europe_com@sitetracker
+DTSTAMP:20261220T232018Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270319
+SUMMARY:XPONENTIAL Europe 2027
+LOCATION:Düsseldorf\, Germany
+URL:https://www.xponential-europe.com
+DESCRIPTION:Consider (medium confidence). XPONENTIAL Europe 2027 has strong
+  topic and ecosystem fit: its defence\, counter-UAS\, ISR and enabling-sof
+ tware tracks match our focus\, and primes and sensor makers of the type we
+  target (Rheinmetall\, Airbus\, KNDS\, HENSOLDT\, STARK) are confirmed exh
+ ibitors and forum partners. The audience is described only generically and
+  access is a trade-fair floor plus open forums\, with no pre-booked matchm
+ aking or closed end-user workshop stated\, so it fits the profile's '1–2
+  day targeted visit' pattern rather than a full exhibition commitment. Wor
+ th attending as a targeted visit if specific meetings can be lined up in a
+ dvance.\n\nProfile: https://lummelunda.github.io/events/#profile-xponentia
+ l_europe_com\nWebsite: https://www.xponential-europe.com
+END:VEVENT
 END:VCALENDAR
