@@ -1,0 +1,393 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sitetracker//events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Events
+BEGIN:VEVENT
+UID:techuk_org_events_digitalisation_and_automation_of_the_uk_border@sitetr
+ acker
+DTSTAMP:20261220T130924Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Digitalisation and automation of the UK border
+LOCATION:London\, United Kingdom
+URL:https://www.techuk.org/events/digitalisation-and-automation-of-the-uk-b
+ order
+DESCRIPTION:Skip (medium confidence). A one-hour techUK presentation by the
+  Director General of UK Border Force in London\, in the priority UK geogra
+ phy\, but with no published agenda\, attendee list\, price or meeting mech
+ anism. The border technology and automation theme is adjacent to our secur
+ ity focus\, yet nothing confirms AI\, edge or model-lifecycle content\, an
+ d the format offers no clear route to a conversation. Skip unless techUK c
+ an confirm a side meeting or a Q&A with the speaker.\n\nProfile: https://l
+ ummelunda.github.io/events/#profile-techuk_org_events_digitalisation_and_a
+ utomation_of_the_uk_border\nWebsite: https://www.techuk.org/events/digital
+ isation-and-automation-of-the-uk-border
+END:VEVENT
+BEGIN:VEVENT
+UID:defenceiq_com_events_internationalarmouredvehicles@sitetracker
+DTSTAMP:20261220T125903Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270122
+SUMMARY:International Armoured Vehicles 2027
+LOCATION:Farnborough\, United Kingdom
+URL:https://www.defenceiq.com/events-internationalarmouredvehicles
+DESCRIPTION:Go (medium confidence). The event is a strong fit on audience\,
+  topics and ecosystem: it is in the UK\, lists senior military/government 
+ programme owners and OEMs\, and has an Emerging Technologies track coverin
+ g AI\, autonomy and digital systems to operational capability. Access and 
+ cost are partial: it is a large three-day event with no stated matchmaking
+ \, and the standard pass is expensive\, though an SME rate is available on
+  enquiry. Recommend attending as a targeted delegate\, settling the SME ra
+ te and meeting access first.\n\nProfile: https://lummelunda.github.io/even
+ ts/#profile-defenceiq_com_events_internationalarmouredvehicles\nWebsite: h
+ ttps://www.defenceiq.com/events-internationalarmouredvehicles
+END:VEVENT
+BEGIN:VEVENT
+UID:smgconferences_com_defence_uk_conference_maritime_reconnaissance@sitetr
+ acker
+DTSTAMP:20261220T130636Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270128
+SUMMARY:Maritime Reconnaissance and Surveillance Technology
+LOCATION:London\, United Kingdom
+URL:https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnais
+ sance
+DESCRIPTION:Consider (medium confidence). The London event puts senior nava
+ l/military decision-makers and watchlist primes (Leonardo\, Rheinmetall\, 
+ Kongsberg Satellite Services) in one place in a priority geography\, and t
+ he agenda touches uncrewed systems\, swarming and ISR. But it is maritime-
+ focused\, our core edge-AI/model-lifecycle pain is absent from the program
+ me\, and access is limited to networking breaks and paid sponsorship at ro
+ ughly £2\,500 per industry delegate with no stated attendee numbers. Wort
+ h attending only if specific partner meetings can be pre-arranged.\n\nProf
+ ile: https://lummelunda.github.io/events/#profile-smgconferences_com_defen
+ ce_uk_conference_maritime_reconnaissance\nWebsite: https://www.smgconferen
+ ces.com/defence/uk/conference/Maritime-Reconnaissance
+END:VEVENT
+BEGIN:VEVENT
+UID:cityforum_co_uk_event_2027_digital_policing_summit@sitetracker
+DTSTAMP:20261220T125745Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:2027 Digital Policing Summit
+LOCATION:London\, UK
+URL:https://www.cityforum.co.uk/event/2027-digital-policing-summit
+DESCRIPTION:Consider (medium confidence). A one-day London summit whose spe
+ aker roster is dominated by UK policing and Home Office digital\, data and
+  AI decision-makers\, which fits the UK priority geography and the profile
+ 's interest in AI governance\, scaling and data foundations. However\, the
+  buyers are police forces rather than the defence and security organisatio
+ ns named in the profile\, and no matchmaking\, demo or exhibitor mechanism
+  is published. Worth attending only if UK policing/public safety is being 
+ opened as a channel\; otherwise the go/no-go test rests on whether the nam
+ ed speakers can actually be reached.\n\nProfile: https://lummelunda.github
+ .io/events/#profile-cityforum_co_uk_event_2027_digital_policing_summit\nWe
+ bsite: https://www.cityforum.co.uk/event/2027-digital-policing-summit
+END:VEVENT
+BEGIN:VEVENT
+UID:techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyb
+ er_and_specialist_operations_command@sitetracker
+DTSTAMP:20261220T130857Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:AI and digitalisation for defence: AVM Ola Fashade\, Cyber and Spec
+ ialist Operations Command
+LOCATION:London\, United Kingdom
+URL:https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola
+ -fashade-cyber-and-specialist-operations-command
+DESCRIPTION:Consider (low confidence). A 90-minute techUK member briefing i
+ n London (and online) on 28 January 2027\, where a senior MOD digitalisati
+ on leader sets out how MOD programmes are driving AI adoption and the chal
+ lenges of scaling it across defence. That is a direct hit on our UK priori
+ ty geography and on the 'prototype to operational capability' signal\, and
+  it is cheap to attend. But it is a single-speaker briefing with no publis
+ hed agenda\, no registration or fee details and no matchmaking\, so the co
+ ncrete next step depends on whether we can get in the room and reach the s
+ peaker or MOD programme staff.\n\nProfile: https://lummelunda.github.io/ev
+ ents/#profile-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_
+ fashade_cyber_and_specialist_operations_command\nWebsite: https://www.tech
+ uk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-
+ specialist-operations-command
+END:VEVENT
+BEGIN:VEVENT
+UID:oceanautonomy_no_dark_drones@sitetracker
+DTSTAMP:20261220T130304Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270130
+SUMMARY:Dark Drones 2027
+LOCATION:Trondheim\, Norway
+URL:https://oceanautonomy.no/dark-drones
+DESCRIPTION:Consider (medium confidence). Dark Drones 2027 is a focused two
+ -day conference\, workshop and live demo in Trondheim on operating and det
+ ecting drones in cold\, dark conditions — a direct match for our cUAS\, 
+ ISR and drone-fleet focus\, in a priority geography. The blocker is access
+  and audience evidence: admission is invitation-only\, no participant\, de
+ monstrator or speaker list is published\, and no prices or registration ro
+ ute are given\, so the go/no-go test of naming 2–3 specific organisation
+ s to meet cannot yet be met. Worth pursuing if an invitation and a named a
+ ttendee list can be secured.\n\nProfile: https://lummelunda.github.io/even
+ ts/#profile-oceanautonomy_no_dark_drones\nWebsite: https://oceanautonomy.n
+ o/dark-drones
+END:VEVENT
+BEGIN:VEVENT
+UID:eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_an
+ nual_conference@sitetracker
+DTSTAMP:20261220T130036Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:EDA Annual Conference 2027
+LOCATION:Brussels
+URL:https://eda.europa.eu/news-and-events/events/2027/01/28/default-calenda
+ r/eda-annual-conference
+DESCRIPTION:Consider (medium confidence). The EDA Annual Conference 2027 is
+  a one-day Brussels event whose stated audience includes EU defence minist
+ ers\, EU institutions\, NATO\, Ukraine and European defence industry leade
+ rs\, with EDA and EU defence leadership speaking. It offers relevant EU/NA
+ TO Europe exposure and puts EDA\, a Tier 3 watchlist target\, in the room\
+ , but the published facts show no technical agenda\, no named industry par
+ ticipants and no confirmed B2B matchmaking beyond b2match registration. It
+  is worth considering only if the organisers confirm a technical or indust
+ ry track and a workable way to book meetings with requirement owners or pr
+ imes\; otherwise it risks being a policy-level event.\n\nProfile: https://
+ lummelunda.github.io/events/#profile-eda_europa_eu_news_and_events_events_
+ 2027_01_28_default_calendar_eda_annual_conference\nWebsite: https://eda.eu
+ ropa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conf
+ erence
+END:VEVENT
+BEGIN:VEVENT
+UID:soff_se_event_forsvarsentreprenorsdagen_2027@sitetracker
+DTSTAMP:20261220T130715Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Försvarsentreprenörsdagen 2027
+LOCATION:Stockholm\, Sweden
+URL:https://soff.se/event/forsvarsentreprenorsdagen-2027
+DESCRIPTION:Consider (medium confidence). Försvarsentreprenörsdagen 2027 
+ is a focused one-day Stockholm seminar organised by SOFF\, a Tier 2 target
+  organisation\, with agency decision-makers and about 100 SMEs attending a
+ t low cost. It offers a company pitch and strong audience/ecosystem fit\, 
+ but the programme is commercial rather than technical and pitch\, speaker 
+ and agency details are unpublished. Consider attending\, pending confirmat
+ ion of which agencies attend and how the pitch works.\n\nProfile: https://
+ lummelunda.github.io/events/#profile-soff_se_event_forsvarsentreprenorsdag
+ en_2027\nWebsite: https://soff.se/event/forsvarsentreprenorsdagen-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:techuk_org_events_home_office_digital_quarterly_session@sitetracker
+DTSTAMP:20261220T131001Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Home Office Digital quarterly session
+LOCATION:London\, United Kingdom
+URL:https://www.techuk.org/events/home-office-digital-quarterly-session
+DESCRIPTION:Consider (low confidence). A half-day techUK session hosted by 
+ Home Office Digital in London\, in a priority geography\, where a UK gover
+ nment buyer sets out its digital priorities and supplier engagement plans.
+  It could advance discovery and reach with a public-sector buyer\, but Hom
+ e Office is not one of the profile's named defence targets\, the agenda an
+ d speakers are unconfirmed\, and there is no matchmaking or technical trac
+ k. Worth considering only if the Home Office's AI and surveillance priorit
+ ies line up with the company's edge AI and cUAS focus.\n\nProfile: https:/
+ /lummelunda.github.io/events/#profile-techuk_org_events_home_office_digita
+ l_quarterly_session\nWebsite: https://www.techuk.org/events/home-office-di
+ gital-quarterly-session
+END:VEVENT
+BEGIN:VEVENT
+UID:myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_de
+ fence_week@sitetracker
+DTSTAMP:20261220T130212Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270205
+SUMMARY:Arctic Defence Week
+LOCATION:Helsinki\, Finland
+URL:https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsin
+ ki/arctic-defence-week
+DESCRIPTION:Consider (medium confidence). Arctic Defence Week is an invitat
+ ion-only\, four-day programme of curated meetings and company visits in He
+ lsinki built around SecD-Day\, which fits the profile's Nordics priority a
+ nd its preference for small\, match-made formats\, with the organiser cove
+ ring the SecD-Day ticket and up to four nights' accommodation. However\, t
+ he 14 December 2026 application deadline has passed\, and no participant l
+ ist\, agenda or prices are published\, so no specific Finnish targets can 
+ be named. It is worth pursuing only if late applications are still accepte
+ d and the organisers can confirm relevant Finnish partners and a technical
+  agenda.\n\nProfile: https://lummelunda.github.io/events/#profile-myhelsin
+ ki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week\
+ nWebsite: https://www.myhelsinki.fi/business/key-business-sectors/dual-use
+ -helsinki/arctic-defence-week
+END:VEVENT
+BEGIN:VEVENT
+UID:navyleaders_com_navy_tech_seabed_defence@sitetracker
+DTSTAMP:20261220T130239Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270205
+SUMMARY:Navy Tech & Seabed Defence 2027
+LOCATION:Gothenburg\, Sweden
+URL:https://navyleaders.com/navy-tech-seabed-defence
+DESCRIPTION:Consider (medium confidence). A three-day naval and seabed-defe
+ nce conference in Gothenburg\, in the company's home market\, with named s
+ peakers from the Swedish Navy\, FOI\, the European Defence Agency and NATO
+  MARCOM and themes covering AI\, autonomous/uncrewed systems and digital i
+ ntegration. That gives a credible route to Tier 1/2 organisations and a lo
+ w travel burden. It is a naval/undersea-focused event with a partial exhib
+ itor list\, no stated matchmaking and unpublished prices and scale\, so at
+ tendance should be conditioned on confirming who will be there and how mee
+ tings can be pre-booked.\n\nProfile: https://lummelunda.github.io/events/#
+ profile-navyleaders_com_navy_tech_seabed_defence\nWebsite: https://navylea
+ ders.com/navy-tech-seabed-defence
+END:VEVENT
+BEGIN:VEVENT
+UID:secd_day_messukeskus_com@sitetracker
+DTSTAMP:20261220T130519Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270204
+SUMMARY:SecD-Day Conference & Exhibition 2027
+LOCATION:Helsinki\, Finland
+URL:https://secd-day.messukeskus.com
+DESCRIPTION:Consider (medium confidence). SecD-Day 2027 puts senior Finnish
+  defence decision-makers and named targets such as Patria and Airbus Defen
+ ce and Space on the programme\, in a priority geography (Nordics) at low c
+ ost. The open questions are whether the Technology Stage actually covers e
+ dge AI\, autonomy or DDIL topics\, and whether there is any matchmaking me
+ chanism beyond the 300-stand exhibition floor.\n\nProfile: https://lummelu
+ nda.github.io/events/#profile-secd_day_messukeskus_com\nWebsite: https://s
+ ecd-day.messukeskus.com
+END:VEVENT
+BEGIN:VEVENT
+UID:defenceinwest_se@sitetracker
+DTSTAMP:20261220T125817Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270206
+SUMMARY:Defence inWest 2027
+LOCATION:Trollhättan\, Sweden
+URL:https://defenceinwest.se
+DESCRIPTION:Go (medium confidence). Defence inWest 2027 is a strong fit: a 
+ Swedish defence conference where the Commander of the Swedish Air Force an
+ d the Swedish Armed Forces' Chief of Space are listed as speakers\, SOFF i
+ s a partner\, and the programme has an autonomous systems track on moving 
+ emerging technologies to operational capability plus procurement and suppl
+ ier-qualification tracks\, Challenge Rooms and pre-arranged matchmaking. C
+ ost is low (SEK 695–1\,695 per pass) and the venue is in the company's f
+ irst-priority geography. The binding constraint is the matchmaking registr
+ ation deadline of 22 December 2026\, two days away\, with the 2027 exhibit
+ or list and full programme still unpublished.\n\nProfile: https://lummelun
+ da.github.io/events/#profile-defenceinwest_se\nWebsite: https://defenceinw
+ est.se
+END:VEVENT
+BEGIN:VEVENT
+UID:sdsc_uk_co_uk@sitetracker
+DTSTAMP:20261220T130408Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270211
+SUMMARY:SDSC-UK 2027
+LOCATION:Birmingham\, United Kingdom
+URL:https://www.sdsc-uk.co.uk
+DESCRIPTION:Consider (medium confidence). SDSC-UK 2027 is in the UK priorit
+ y geography and offers confirmed access to UK MOD decision-makers through 
+ a CSOC/NAD Group industry day\, one-to-one procurement meetings and struct
+ ured networking. Audience and access fit are strong\, but the 2027 program
+ me and exhibitor list are unpublished and MOD Industry Day entry requires 
+ SC clearance and MOD sponsorship for non-UK attendees\, so the call is to 
+ consider attendance subject to those gates.\n\nProfile: https://lummelunda
+ .github.io/events/#profile-sdsc_uk_co_uk\nWebsite: https://www.sdsc-uk.co.
+ uk
+END:VEVENT
+BEGIN:VEVENT
+UID:securityconference_org_en_msc@sitetracker
+DTSTAMP:20261220T130551Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270215
+SUMMARY:Munich Security Conference 2027
+LOCATION:Munich\, Germany
+URL:https://securityconference.org/en/msc
+DESCRIPTION:Skip (medium confidence). Skip. The Munich Security Conference 
+ is a senior policy forum of heads of state and ministers\, not the technic
+ al requirement owners\, primes or OEMs the profile targets\, and the 2027 
+ programme is unpublished. The only stated participation route\, hosting an
+  official side event\, closed in October 2026\, with no attendee registrat
+ ion or matchmaking described\; this fits the profile's low-fit policy talk
+ -shop pattern.\n\nProfile: https://lummelunda.github.io/events/#profile-se
+ curityconference_org_en_msc\nWebsite: https://securityconference.org/en/ms
+ c
+END:VEVENT
+BEGIN:VEVENT
+UID:uk_dais_coriniumintelligence_com_government_uk@sitetracker
+DTSTAMP:20261220T131047Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270225
+SUMMARY:Data\, AI & Security Summit UK 2027
+LOCATION:London\, United Kingdom
+URL:https://uk-dais.coriniumintelligence.com/government-uk
+DESCRIPTION:Skip (medium confidence). The summit is in London\, a priority 
+ geography\, and its digital-sovereignty and AI-governance tracks touch our
+  themes\, but the visible audience and speakers are civil-government and f
+ inancial-services data leaders with no defence procurement\, primes or mac
+ hine makers named. The Go/No-Go test fails: we cannot name 2-3 target orga
+ nisations to meet\, and the large open summit offers no stated matchmaking
+ \, closed workshop or demo mechanism. Revisit only if the exhibitor list o
+ r agenda shows defence or industrial buyers.\n\nProfile: https://lummelund
+ a.github.io/events/#profile-uk_dais_coriniumintelligence_com_government_uk
+ \nWebsite: https://uk-dais.coriniumintelligence.com/government-uk
+END:VEVENT
+BEGIN:VEVENT
+UID:defenceiq_com_events_militaryhelicopter@sitetracker
+DTSTAMP:20261220T130008Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270226
+SUMMARY:International Military Helicopter 2027
+LOCATION:London\, United Kingdom
+URL:https://www.defenceiq.com/events-militaryhelicopter
+DESCRIPTION:Consider (medium confidence). The event's tracks on crewed-uncr
+ ewed teaming\, autonomy\, networked AI/data-fusion architectures and count
+ er-UAS map closely onto the Sovereign Edge AI Platform\, and the speaker l
+ ist includes UK MoD armaments and helicopter programme leads\, a Swedish A
+ rmed Forces helicopter wing commander\, NSPA and NATO ISR Force. However\,
+  the full agenda and attendee list are unpublished\, no pre-booked matchma
+ king is shown\, and a commercial delegate pays £2\,649 plus VAT for three
+  days in London. Worth attending only if the organisers can confirm a meet
+ ing mechanism and the specific sessions where our buyers will be.\n\nProfi
+ le: https://lummelunda.github.io/events/#profile-defenceiq_com_events_mili
+ taryhelicopter\nWebsite: https://www.defenceiq.com/events-militaryhelicopt
+ er
+END:VEVENT
+BEGIN:VEVENT
+UID:space_comm_com@sitetracker
+DTSTAMP:20261220T130803Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270226
+SUMMARY:Space-Comm Expo Europe 2027
+LOCATION:London\, United Kingdom
+URL:https://www.space-comm.com
+DESCRIPTION:Consider (medium confidence). Space-Comm Expo Europe 2027 bring
+ s UK defence and space organisations such as BAE Systems\, the Ministry of
+  Defence\, Anduril\, Leonardo\, Babcock and Airbus to London\, a priority 
+ geography\, with free expo access and networking/roundtables. However\, it
+  is a space-sector trade show with no confirmed edge-AI\, federated-learni
+ ng or cUAS/ISR content\, a large format\, and unpublished roundtable topic
+ s\, so fit depends on whether the right technical and requirement owners a
+ ttend.\n\nProfile: https://lummelunda.github.io/events/#profile-space_comm
+ _com\nWebsite: https://www.space-comm.com
+END:VEVENT
+BEGIN:VEVENT
+UID:enforcetac_com_en@sitetracker
+DTSTAMP:20261220T130137Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270304
+SUMMARY:Enforce Tac 2027
+LOCATION:Nuremberg\, Germany
+URL:https://www.enforcetac.com/en/all-about-the-exhibition
+DESCRIPTION:Consider (medium confidence). Enforce Tac 2027 is a large Germa
+ n trade fair whose conference and zones cover defence electronics\, sensor
+ s\, architectures\, C4ISR\, EW and unmanned systems\, with a trade-only au
+ dience that includes armed forces\, procurement and ministries. Several wa
+ tchlist-tier primes appear as speakers and a German-Nordic Defence Industr
+ y Dialogue is scheduled\, but no Swedish or Tier 1/2 target is confirmed\,
+  the exhibitor list and programme are incomplete\, and no matchmaking form
+ at is stated. Given the profile's default against large trade shows\, it i
+ s worth attending only as a targeted 1–2 day visit if specific meetings 
+ can be arranged.\n\nProfile: https://lummelunda.github.io/events/#profile-
+ enforcetac_com_en\nWebsite: https://www.enforcetac.com/en/all-about-the-ex
+ hibition
+END:VEVENT
+END:VCALENDAR

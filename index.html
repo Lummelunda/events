@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event overview</title><style>
+* { box-sizing: border-box }
+body { margin: 0; color: var(--text); background: var(--bg); font: 1rem/1.65 system-ui, sans-serif }
+main { width: min(100%, 56rem); margin: auto; padding: 2rem clamp(1rem, 5vw, 4rem) 5rem }
+h1, h2, h3 { line-height: 1.18; text-wrap: balance }
+h1 { font: bold clamp(2.4rem, 7vw, 4.2rem)/1.1 Georgia, serif; margin: .5em 0 }
+article h1 { font-size: clamp(1.7rem, 4vw, 2.4rem) }
+#index h3 a { color: inherit; text-decoration: none }
+#index h3 a:hover, #index h3 a:focus-visible { text-decoration: underline }
+.permalink { color: inherit; text-decoration: none; scroll-margin-top: 2rem }
+.permalink:hover, .permalink:focus-visible { text-decoration: underline }
+h2, #index h3 { border-top: 1px solid var(--border-strong); padding-top: 1em; margin-top: 1.6em }
+a { color: var(--accent); text-underline-offset: .18em }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+img { vertical-align: middle; max-width: 100% }
+table { display: block; overflow-x: auto; border-collapse: collapse }
+td, th { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: .5em }
+article tr > :first-child:nth-last-child(2) { width: 25%; overflow-wrap: normal }
+article tr > :first-child:nth-last-child(3) { white-space: nowrap }
+main { container-type: inline-size }
+
+main { overflow-wrap: anywhere }
+@media screen { article { display: none } article:target { display: block }
+main:has(article:target) #index { display: none } }
+@media print { :root { --text: #000; --muted: #444; --accent: #000 } body { background: white } article { break-before: page } nav { display: none } }
+:root {
+  color-scheme: dark;
+  --bg: #3a4141; --surface: #434b4b; --surface-alt: #323838; --surface-muted: #2c3131;
+  --border: #566161; --border-strong: #738080; --weekend-tint: rgba(255, 255, 255, 0.04);
+  --accent: #8fd6cb; --accent-hover: #b8e8e0; --accent-secondary: #5f9f95; --focus: #f2b24a;
+  --text: #e9eeec; --muted: #b4c0bd;
+}
+
+@media screen {
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.app-layout {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.calendar-pane {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--border);
+}
+
+.pane-resizer {
+  flex: 0 0 6px;
+  cursor: col-resize;
+  background: var(--surface-alt);
+  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.pane-resizer:hover,
+.pane-resizer.dragging {
+  background: var(--accent-secondary);
+}
+
+.events-pane {
+  flex: 0 0 42%;
+  min-width: 300px;
+  max-width: 68%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.app-layout.index-hidden .pane-resizer,
+.app-layout.index-hidden .events-pane,
+.app-layout.calendar-hidden .calendar-pane,
+.app-layout.calendar-hidden .pane-resizer {
+  display: none;
+}
+
+.app-layout.calendar-hidden .events-pane {
+  flex: 1 1 0 !important;
+  max-width: none;
+}
+
+.events-pane-bar,
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.events-pane main {
+  overflow: auto;
+  min-height: 0;
+  padding: 1rem clamp(1rem, 3vw, 3rem) 4rem;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--bg);
+}
+
+/* Sticky top navigation & weekday bar */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 1px 4px rgba(23, 47, 54, 0.06);
+}
+
+.pane-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: 0.18em;
+}
+
+.pane-toggle-btn:hover,
+.pane-toggle-btn:focus-visible {
+  text-decoration: underline;
+}
+
+.pane-toggle-btn:focus-visible,
+.event-bar:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.weekday-header div {
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+}
+
+/* Continuous full-width calendar container */
+.calendar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+}
+
+/* Each week is a relative container with background day cells + spanning event tracks */
+.week-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  align-content: start;
+  min-height: 118px;
+  background: var(--border);
+  column-gap: 1px;
+}
+
+/* Background layer of 7 day cells */
+.week-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  z-index: 1;
+}
+
+.day-bg {
+  position: relative;
+}
+
+.day-bg.month-even { background: var(--surface); }
+.day-bg.month-odd  { background: var(--surface-alt); }
+
+.day-bg.weekend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--weekend-tint);
+  pointer-events: none;
+}
+
+/* Top row of each week holds the day numbers & month badges */
+.day-label-cell {
+  grid-row: 1;
+  z-index: 2;
+  padding: 0.4rem 0.5rem 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.day-number {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+
+.day-label-cell.today .day-number {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.month-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* Event bars placed in grid rows 2+ */
+.event-bar {
+  z-index: 3;
+  align-self: start;
+  display: block;
+  text-decoration: none;
+  height: 22px;
+  line-height: 20px;
+  margin: 2px 4px;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #000;  /* dark text on the coloured Go/Consider/Skip bars */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s, transform 0.1s;
+}
+
+.event-bar:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  z-index: 5;
+}
+
+.event-bar.cont-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: none;
+  margin-left: 0;
+}
+
+.event-bar.cont-right {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+  margin-right: 0;
+}
+
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .calendar-pane {
+    flex: 1 1 56%;
+    height: auto;
+  }
+  .pane-resizer {
+    display: none;
+  }
+  .events-pane {
+    flex: 0 0 44% !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    border-top: 1px solid var(--border-strong);
+  }
+  .app-layout.calendar-hidden .events-pane {
+    border-top: none;
+  }
+  .event-bar { font-size: 0.68rem; height: 20px; line-height: 18px; padding: 0 0.3rem; }
+}
+
+.events-pane { min-height: 0 }
+.pane-resizer { touch-action: none }
+.calendar-pane { container-type: inline-size }
+.week-row { grid-auto-flow: row dense; padding-bottom: 6px }
+.day-label-cell { flex-wrap: wrap; padding-inline: 2px }
+.month-badge { text-align: center; padding-inline: 2px }
+#index .permalink:target { text-decoration: underline }
+.calendar-hidden main > :is(#index, article) {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+@container (max-width: 520px) {
+  .weekday-header div { padding-inline: 0 }
+  .month-badge { font-size: .6rem }
+  .event-bar { margin-inline: 1px; padding-inline: 2px }
+}
+}
+@media print {
+  .calendar-pane, .pane-resizer, .events-pane-bar { display: none }
+}
+
+/* Added for the generated report */
+.badge { display: inline-block; font-size: .78rem; font-weight: 700; line-height: 1.5; padding: 0 .6rem;
+  border-radius: 3px; color: #000; background: #d5d1c2; white-space: nowrap }
+.badge.go, .badge.strong { background: #31AA75 }
+.badge.consider, .badge.partial { background: #E6BC59 }
+.badge.skip, .badge.unknown { background: #d5d1c2 }
+.badge.weak { background: #D98C7A }
+.badge.small { font-size: .72rem; padding: 0 .45rem }
+.legend { display: inline-flex; gap: .4rem; align-items: center; font-weight: 400 }
+.meta { color: var(--muted) }
+.stat { color: var(--muted); font-size: .9rem; margin-left: .4rem }
+details { margin: 1.2em 0; border-top: 1px solid var(--border-strong); padding-top: .6em }
+summary { cursor: pointer; font-weight: 600 }
+</style></head>
+<body><div id="appLayout" class="app-layout">
+  <div id="calendarPane" class="calendar-pane">
+    <div class="sticky-top">
+      <div class="toolbar">
+        <span>Event calendar · <a href="events.ics">events.ics</a></span>
+        <button id="toggleCalendarBtn" class="pane-toggle-btn" type="button" aria-expanded="true">Hide calendar</button>
+      </div>
+      <div class="weekday-header">
+        <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+      </div>
+    </div>
+    <div class="calendar"><div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2026-12-14" style="grid-column:1"><span class="day-number">14</span><span class="month-badge">Dec 2026</span></div><div class="day-label-cell" id="day-2026-12-15" style="grid-column:2"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2026-12-16" style="grid-column:3"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2026-12-17" style="grid-column:4"><span class="day-number">17</span></div><div class="day-label-cell" id="day-2026-12-18" style="grid-column:5"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2026-12-19" style="grid-column:6"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2026-12-20" style="grid-column:7"><span class="day-number">20</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2026-12-21" style="grid-column:1"><span class="day-number">21</span></div><div class="day-label-cell" id="day-2026-12-22" style="grid-column:2"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2026-12-23" style="grid-column:3"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2026-12-24" style="grid-column:4"><span class="day-number">24</span></div><div class="day-label-cell" id="day-2026-12-25" style="grid-column:5"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2026-12-26" style="grid-column:6"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2026-12-27" style="grid-column:7"><span class="day-number">27</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2026-12-28" style="grid-column:1"><span class="day-number">28</span></div><div class="day-label-cell" id="day-2026-12-29" style="grid-column:2"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2026-12-30" style="grid-column:3"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2026-12-31" style="grid-column:4"><span class="day-number">31</span></div><div class="day-label-cell" id="day-2027-01-01" style="grid-column:5"><span class="day-number">1</span><span class="month-badge">Jan 2027</span></div><div class="day-label-cell" id="day-2027-01-02" style="grid-column:6"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-01-03" style="grid-column:7"><span class="day-number">3</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-04" style="grid-column:1"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-01-05" style="grid-column:2"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-01-06" style="grid-column:3"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-01-07" style="grid-column:4"><span class="day-number">7</span></div><div class="day-label-cell" id="day-2027-01-08" style="grid-column:5"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-01-09" style="grid-column:6"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-01-10" style="grid-column:7"><span class="day-number">10</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-11" style="grid-column:1"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-01-12" style="grid-column:2"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-01-13" style="grid-column:3"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-01-14" style="grid-column:4"><span class="day-number">14</span></div><div class="day-label-cell" id="day-2027-01-15" style="grid-column:5"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-01-16" style="grid-column:6"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-01-17" style="grid-column:7"><span class="day-number">17</span></div><a class="event-bar" href="#event-techuk_org_events_digitalisation_and_automation_of_the_uk_border" title="Digitalisation and automation of the UK border (12 Jan 2027)" aria-label="Digitalisation and automation of the UK border (12 Jan 2027)" style="grid-column:2/3;background:#D5D1C2">Digitalisation and automation of the UK border</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-18" style="grid-column:1"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2027-01-19" style="grid-column:2"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-01-20" style="grid-column:3"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-01-21" style="grid-column:4"><span class="day-number">21</span></div><div class="day-label-cell" id="day-2027-01-22" style="grid-column:5"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-01-23" style="grid-column:6"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-01-24" style="grid-column:7"><span class="day-number">24</span></div><a class="event-bar" href="#event-defenceiq_com_events_internationalarmouredvehicles" title="International Armoured Vehicles 2027 (19–21 Jan 2027)" aria-label="International Armoured Vehicles 2027 (19–21 Jan 2027)" style="grid-column:2/5;background:#31AA75">International Armoured Vehicles 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-01-25" style="grid-column:1"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2027-01-26" style="grid-column:2"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-01-27" style="grid-column:3"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-01-28" style="grid-column:4"><span class="day-number">28</span></div><div class="day-label-cell" id="day-2027-01-29" style="grid-column:5"><span class="day-number">29</span></div><div class="day-label-cell" id="day-2027-01-30" style="grid-column:6"><span class="day-number">30</span></div><div class="day-label-cell" id="day-2027-01-31" style="grid-column:7"><span class="day-number">31</span></div><a class="event-bar" href="#event-smgconferences_com_defence_uk_conference_maritime_reconnaissance" title="Maritime Reconnaissance and Surveillance Technology (26–27 Jan 2027)" aria-label="Maritime Reconnaissance and Surveillance Technology (26–27 Jan 2027)" style="grid-column:2/4;background:#E6BC59">Maritime Reconnaissance and Surveillance Technology</a><a class="event-bar" href="#event-cityforum_co_uk_event_2027_digital_policing_summit" title="2027 Digital Policing Summit (27 Jan 2027)" aria-label="2027 Digital Policing Summit (27 Jan 2027)" style="grid-column:3/4;background:#E6BC59">2027 Digital Policing Summit</a><a class="event-bar" href="#event-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyber_and_specialist_operations_command" title="AI and digitalisation for defence: AVM Ola Fashade, Cyber and Specialist Operations Command (28 Jan 2027)" aria-label="AI and digitalisation for defence: AVM Ola Fashade, Cyber and Specialist Operations Command (28 Jan 2027)" style="grid-column:4/5;background:#E6BC59">AI and digitalisation for defence: AVM Ola Fashade, Cyber and Specialist Operations Command</a><a class="event-bar" href="#event-oceanautonomy_no_dark_drones" title="Dark Drones 2027 (28–29 Jan 2027)" aria-label="Dark Drones 2027 (28–29 Jan 2027)" style="grid-column:4/6;background:#E6BC59">Dark Drones 2027</a><a class="event-bar" href="#event-eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_annual_conference" title="EDA Annual Conference 2027 (28 Jan 2027)" aria-label="EDA Annual Conference 2027 (28 Jan 2027)" style="grid-column:4/5;background:#E6BC59">EDA Annual Conference 2027</a><a class="event-bar" href="#event-soff_se_event_forsvarsentreprenorsdagen_2027" title="Försvarsentreprenörsdagen 2027 (28 Jan 2027)" aria-label="Försvarsentreprenörsdagen 2027 (28 Jan 2027)" style="grid-column:4/5;background:#E6BC59">Försvarsentreprenörsdagen 2027</a><a class="event-bar" href="#event-techuk_org_events_home_office_digital_quarterly_session" title="Home Office Digital quarterly session (29 Jan 2027)" aria-label="Home Office Digital quarterly session (29 Jan 2027)" style="grid-column:5/6;background:#E6BC59">Home Office Digital quarterly session</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-01" style="grid-column:1"><span class="day-number">1</span><span class="month-badge">Feb 2027</span></div><div class="day-label-cell" id="day-2027-02-02" style="grid-column:2"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-02-03" style="grid-column:3"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-02-04" style="grid-column:4"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-02-05" style="grid-column:5"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-02-06" style="grid-column:6"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-02-07" style="grid-column:7"><span class="day-number">7</span></div><a class="event-bar" href="#event-myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week" title="Arctic Defence Week (1–4 Feb 2027)" aria-label="Arctic Defence Week (1–4 Feb 2027)" style="grid-column:1/5;background:#E6BC59">Arctic Defence Week</a><a class="event-bar" href="#event-navyleaders_com_navy_tech_seabed_defence" title="Navy Tech &amp; Seabed Defence 2027 (2–4 Feb 2027)" aria-label="Navy Tech &amp; Seabed Defence 2027 (2–4 Feb 2027)" style="grid-column:2/5;background:#E6BC59">Navy Tech &amp; Seabed Defence 2027</a><a class="event-bar" href="#event-secd_day_messukeskus_com" title="SecD-Day Conference &amp; Exhibition 2027 (2–3 Feb 2027)" aria-label="SecD-Day Conference &amp; Exhibition 2027 (2–3 Feb 2027)" style="grid-column:2/4;background:#E6BC59">SecD-Day Conference &amp; Exhibition 2027</a><a class="event-bar" href="#event-defenceinwest_se" title="Defence inWest 2027 (3–5 Feb 2027)" aria-label="Defence inWest 2027 (3–5 Feb 2027)" style="grid-column:3/6;background:#31AA75">Defence inWest 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-08" style="grid-column:1"><span class="day-number">8</span></div><div class="day-label-cell" id="day-2027-02-09" style="grid-column:2"><span class="day-number">9</span></div><div class="day-label-cell" id="day-2027-02-10" style="grid-column:3"><span class="day-number">10</span></div><div class="day-label-cell" id="day-2027-02-11" style="grid-column:4"><span class="day-number">11</span></div><div class="day-label-cell" id="day-2027-02-12" style="grid-column:5"><span class="day-number">12</span></div><div class="day-label-cell" id="day-2027-02-13" style="grid-column:6"><span class="day-number">13</span></div><div class="day-label-cell" id="day-2027-02-14" style="grid-column:7"><span class="day-number">14</span></div><a class="event-bar" href="#event-sdsc_uk_co_uk" title="SDSC-UK 2027 (9–10 Feb 2027)" aria-label="SDSC-UK 2027 (9–10 Feb 2027)" style="grid-column:2/4;background:#E6BC59">SDSC-UK 2027</a><a class="event-bar" href="#event-securityconference_org_en_msc" title="Munich Security Conference 2027 (12–14 Feb 2027)" aria-label="Munich Security Conference 2027 (12–14 Feb 2027)" style="grid-column:5/8;background:#D5D1C2">Munich Security Conference 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-15" style="grid-column:1"><span class="day-number">15</span></div><div class="day-label-cell" id="day-2027-02-16" style="grid-column:2"><span class="day-number">16</span></div><div class="day-label-cell" id="day-2027-02-17" style="grid-column:3"><span class="day-number">17</span></div><div class="day-label-cell" id="day-2027-02-18" style="grid-column:4"><span class="day-number">18</span></div><div class="day-label-cell" id="day-2027-02-19" style="grid-column:5"><span class="day-number">19</span></div><div class="day-label-cell" id="day-2027-02-20" style="grid-column:6"><span class="day-number">20</span></div><div class="day-label-cell" id="day-2027-02-21" style="grid-column:7"><span class="day-number">21</span></div></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd"></div><div class="day-bg month-odd weekend"></div><div class="day-bg month-odd weekend"></div></div><div class="day-label-cell" id="day-2027-02-22" style="grid-column:1"><span class="day-number">22</span></div><div class="day-label-cell" id="day-2027-02-23" style="grid-column:2"><span class="day-number">23</span></div><div class="day-label-cell" id="day-2027-02-24" style="grid-column:3"><span class="day-number">24</span></div><div class="day-label-cell" id="day-2027-02-25" style="grid-column:4"><span class="day-number">25</span></div><div class="day-label-cell" id="day-2027-02-26" style="grid-column:5"><span class="day-number">26</span></div><div class="day-label-cell" id="day-2027-02-27" style="grid-column:6"><span class="day-number">27</span></div><div class="day-label-cell" id="day-2027-02-28" style="grid-column:7"><span class="day-number">28</span></div><a class="event-bar" href="#event-uk_dais_coriniumintelligence_com_government_uk" title="Data, AI &amp; Security Summit UK 2027 (23–24 Feb 2027)" aria-label="Data, AI &amp; Security Summit UK 2027 (23–24 Feb 2027)" style="grid-column:2/4;background:#D5D1C2">Data, AI &amp; Security Summit UK 2027</a><a class="event-bar" href="#event-defenceiq_com_events_militaryhelicopter" title="International Military Helicopter 2027 (23–25 Feb 2027)" aria-label="International Military Helicopter 2027 (23–25 Feb 2027)" style="grid-column:2/5;background:#E6BC59">International Military Helicopter 2027</a><a class="event-bar" href="#event-space_comm_com" title="Space-Comm Expo Europe 2027 (24–25 Feb 2027)" aria-label="Space-Comm Expo Europe 2027 (24–25 Feb 2027)" style="grid-column:3/5;background:#E6BC59">Space-Comm Expo Europe 2027</a></div>
+<div class="week-row"><div class="week-bg"><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even"></div><div class="day-bg month-even weekend"></div><div class="day-bg month-even weekend"></div></div><div class="day-label-cell" id="day-2027-03-01" style="grid-column:1"><span class="day-number">1</span><span class="month-badge">Mar 2027</span></div><div class="day-label-cell" id="day-2027-03-02" style="grid-column:2"><span class="day-number">2</span></div><div class="day-label-cell" id="day-2027-03-03" style="grid-column:3"><span class="day-number">3</span></div><div class="day-label-cell" id="day-2027-03-04" style="grid-column:4"><span class="day-number">4</span></div><div class="day-label-cell" id="day-2027-03-05" style="grid-column:5"><span class="day-number">5</span></div><div class="day-label-cell" id="day-2027-03-06" style="grid-column:6"><span class="day-number">6</span></div><div class="day-label-cell" id="day-2027-03-07" style="grid-column:7"><span class="day-number">7</span></div><a class="event-bar" href="#event-enforcetac_com_en" title="Enforce Tac 2027 (1–3 Mar 2027)" aria-label="Enforce Tac 2027 (1–3 Mar 2027)" style="grid-column:1/4;background:#E6BC59">Enforce Tac 2027</a></div></div>
+  </div>
+
+  <div id="paneResizer" class="pane-resizer" role="separator" aria-orientation="vertical" aria-label="Resize event index panel"></div>
+
+  <div class="events-pane" aria-label="Event index">
+    <div class="events-pane-bar">
+      <span>Event index</span>
+      <button id="toggleIndexBtn" class="pane-toggle-btn" type="button" aria-expanded="true">Hide index</button>
+    </div>
+    <main><section id="index"><h1>Event overview</h1>
+<h3><a class="permalink" id="event-techuk_org_events_digitalisation_and_automation_of_the_uk_border" href="#event-techuk_org_events_digitalisation_and_automation_of_the_uk_border">Digitalisation and automation of the UK border</a></h3>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>A techUK event in London where the Director General of UK Border Force presents on how technology and automation keep the country safe and the border secure.</p>
+<ul>
+<li>12 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-12" data-end="2027-01-12"></span></li>
+<li><strong>Recommendation:</strong> A one-hour techUK presentation by the Director General of UK Border Force in London, in the priority UK geography, but with no published agenda, attendee list, price or meeting mechanism. The border technology and automation theme is adjacent to our security focus, yet nothing confirms AI, edge or model-lifecycle content, and the format offers no clear route to a conversation. Skip unless techUK can confirm a side meeting or a Q&amp;A with the speaker.</li>
+</ul>
+<p><a href="#profile-techuk_org_events_digitalisation_and_automation_of_the_uk_border">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/digitalisation-and-automation-of-the-uk-border">Event website</a></p>
+<h3><a class="permalink" id="event-defenceiq_com_events_internationalarmouredvehicles" href="#event-defenceiq_com_events_internationalarmouredvehicles">International Armoured Vehicles 2027</a></h3>
+<p><span class="badge go">Go</span> <span class="stat">medium confidence · Strong: Audience, Topic, Ecosystem</span></p>
+<p>International Armoured Vehicles 2027 is a three-day in-person conference and exhibition in Farnborough, UK, for senior military, government, programme owners, OEMs and solution providers across the global armoured vehicle community.</p>
+<ul>
+<li>19–21 Jan 2027 · Farnborough, United Kingdom · <span class="countdown" data-start="2027-01-19" data-end="2027-01-21"></span></li>
+<li><strong>Recommendation:</strong> The event is a strong fit on audience, topics and ecosystem: it is in the UK, lists senior military/government programme owners and OEMs, and has an Emerging Technologies track covering AI, autonomy and digital systems to operational capability. Access and cost are partial: it is a large three-day event with no stated matchmaking, and the standard pass is expensive, though an SME rate is available on enquiry. Recommend attending as a targeted delegate, settling the SME rate and meeting access first.</li>
+</ul>
+<p><a href="#profile-defenceiq_com_events_internationalarmouredvehicles">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles">Event website</a></p>
+<h3><a class="permalink" id="event-smgconferences_com_defence_uk_conference_maritime_reconnaissance" href="#event-smgconferences_com_defence_uk_conference_maritime_reconnaissance">Maritime Reconnaissance and Surveillance Technology</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Ecosystem</span></p>
+<p>Two-day London conference for senior naval, government and industry leaders on maritime domain awareness, uncrewed systems, space-based ISR and subsea infrastructure protection.</p>
+<ul>
+<li>26–27 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-26" data-end="2027-01-27"></span></li>
+<li><strong>Recommendation:</strong> The London event puts senior naval/military decision-makers and watchlist primes (Leonardo, Rheinmetall, Kongsberg Satellite Services) in one place in a priority geography, and the agenda touches uncrewed systems, swarming and ISR. But it is maritime-focused, our core edge-AI/model-lifecycle pain is absent from the programme, and access is limited to networking breaks and paid sponsorship at roughly £2,500 per industry delegate with no stated attendee numbers. Worth attending only if specific partner meetings can be pre-arranged.</li>
+</ul>
+<p><a href="#profile-smgconferences_com_defence_uk_conference_maritime_reconnaissance">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnaissance">Event website</a></p>
+<h3><a class="permalink" id="event-cityforum_co_uk_event_2027_digital_policing_summit" href="#event-cityforum_co_uk_event_2027_digital_policing_summit">2027 Digital Policing Summit</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>A one-day Cityforum summit in London on digital policing, police reform, Police AI and data foundations for policing, for police leaders, government officials, technology companies and law enforcement specialists.</p>
+<ul>
+<li>27 Jan 2027 · London, UK · <span class="countdown" data-start="2027-01-27" data-end="2027-01-27"></span></li>
+<li><strong>Recommendation:</strong> A one-day London summit whose speaker roster is dominated by UK policing and Home Office digital, data and AI decision-makers, which fits the UK priority geography and the profile&#x27;s interest in AI governance, scaling and data foundations. However, the buyers are police forces rather than the defence and security organisations named in the profile, and no matchmaking, demo or exhibitor mechanism is published. Worth attending only if UK policing/public safety is being opened as a channel; otherwise the go/no-go test rests on whether the named speakers can actually be reached.</li>
+</ul>
+<p><a href="#profile-cityforum_co_uk_event_2027_digital_policing_summit">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.cityforum.co.uk/event/2027-digital-policing-summit">Event website</a></p>
+<h3><a class="permalink" id="event-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyber_and_specialist_operations_command" href="#event-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyber_and_specialist_operations_command">AI and digitalisation for defence: AVM Ola Fashade, Cyber and Specialist Operations Command</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">low confidence</span></p>
+<p>A techUK member briefing in which AVM Ola Fashade sets out how Ministry of Defence digitalisation programmes are driving AI adoption across defence.</p>
+<ul>
+<li>28 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span></li>
+<li><strong>Recommendation:</strong> A 90-minute techUK member briefing in London (and online) on 28 January 2027, where a senior MOD digitalisation leader sets out how MOD programmes are driving AI adoption and the challenges of scaling it across defence. That is a direct hit on our UK priority geography and on the &#x27;prototype to operational capability&#x27; signal, and it is cheap to attend. But it is a single-speaker briefing with no published agenda, no registration or fee details and no matchmaking, so the concrete next step depends on whether we can get in the room and reach the speaker or MOD programme staff.</li>
+</ul>
+<p><a href="#profile-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyber_and_specialist_operations_command">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command">Event website</a></p>
+<h3><a class="permalink" id="event-oceanautonomy_no_dark_drones" href="#event-oceanautonomy_no_dark_drones">Dark Drones 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Topic</span></p>
+<p>Dark Drones 2027 is a two-day Trondheim event for industry experts, researchers and end-users on operating and detecting drones in demanding conditions.</p>
+<ul>
+<li>28–29 Jan 2027 · Trondheim, Norway · <span class="countdown" data-start="2027-01-28" data-end="2027-01-29"></span></li>
+<li><strong>Recommendation:</strong> Dark Drones 2027 is a focused two-day conference, workshop and live demo in Trondheim on operating and detecting drones in cold, dark conditions — a direct match for our cUAS, ISR and drone-fleet focus, in a priority geography. The blocker is access and audience evidence: admission is invitation-only, no participant, demonstrator or speaker list is published, and no prices or registration route are given, so the go/no-go test of naming 2–3 specific organisations to meet cannot yet be met. Worth pursuing if an invitation and a named attendee list can be secured.</li>
+</ul>
+<p><a href="#profile-oceanautonomy_no_dark_drones">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://oceanautonomy.no/dark-drones">Event website</a></p>
+<h3><a class="permalink" id="event-eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_annual_conference" href="#event-eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_annual_conference">EDA Annual Conference 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>EDA&#x27;s annual conference on 28 January 2027 in Brussels, themed &quot;Delivering European Defence Readiness 2030&quot;, for EU defence ministers, EU institutions, NATO, Ukraine and the European defence industry.</p>
+<ul>
+<li>28 Jan 2027 · Brussels · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span></li>
+<li><strong>Recommendation:</strong> The EDA Annual Conference 2027 is a one-day Brussels event whose stated audience includes EU defence ministers, EU institutions, NATO, Ukraine and European defence industry leaders, with EDA and EU defence leadership speaking. It offers relevant EU/NATO Europe exposure and puts EDA, a Tier 3 watchlist target, in the room, but the published facts show no technical agenda, no named industry participants and no confirmed B2B matchmaking beyond b2match registration. It is worth considering only if the organisers confirm a technical or industry track and a workable way to book meetings with requirement owners or primes; otherwise it risks being a policy-level event.</li>
+</ul>
+<p><a href="#profile-eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_annual_conference">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://eda.europa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conference">Event website</a></p>
+<h3><a class="permalink" id="event-soff_se_event_forsvarsentreprenorsdagen_2027" href="#event-soff_se_event_forsvarsentreprenorsdagen_2027">Försvarsentreprenörsdagen 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience, Ecosystem, Cost</span></p>
+<p>A one-day Stockholm seminar for defence entrepreneurs and SMEs with products and applications for Swedish defence authorities and export, focused on smaller companies&#x27; opportunities and cooperation.</p>
+<ul>
+<li>28 Jan 2027 · Stockholm, Sweden · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span></li>
+<li><strong>Recommendation:</strong> Försvarsentreprenörsdagen 2027 is a focused one-day Stockholm seminar organised by SOFF, a Tier 2 target organisation, with agency decision-makers and about 100 SMEs attending at low cost. It offers a company pitch and strong audience/ecosystem fit, but the programme is commercial rather than technical and pitch, speaker and agency details are unpublished. Consider attending, pending confirmation of which agencies attend and how the pitch works.</li>
+</ul>
+<p><a href="#profile-soff_se_event_forsvarsentreprenorsdagen_2027">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://soff.se/event/forsvarsentreprenorsdagen-2027">Event website</a></p>
+<h3><a class="permalink" id="event-techuk_org_events_home_office_digital_quarterly_session" href="#event-techuk_org_events_home_office_digital_quarterly_session">Home Office Digital quarterly session</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">low confidence</span></p>
+<p>A techUK session bringing together technology companies of all sizes for an update on Home Office Digital&#x27;s priorities and supplier innovation, with Q&amp;A and networking.</p>
+<ul>
+<li>29 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-29" data-end="2027-01-29"></span></li>
+<li><strong>Recommendation:</strong> A half-day techUK session hosted by Home Office Digital in London, in a priority geography, where a UK government buyer sets out its digital priorities and supplier engagement plans. It could advance discovery and reach with a public-sector buyer, but Home Office is not one of the profile&#x27;s named defence targets, the agenda and speakers are unconfirmed, and there is no matchmaking or technical track. Worth considering only if the Home Office&#x27;s AI and surveillance priorities line up with the company&#x27;s edge AI and cUAS focus.</li>
+</ul>
+<p><a href="#profile-techuk_org_events_home_office_digital_quarterly_session">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/home-office-digital-quarterly-session">Event website</a></p>
+<h3><a class="permalink" id="event-myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week" href="#event-myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week">Arctic Defence Week</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Arctic Defence Week is an invitation-only, four-day programme of company visits and curated meetings in Helsinki built around the SecD-Day Conference &amp; Exhibition, for companies looking for defence and dual-use partners in the Finnish capital region.</p>
+<ul>
+<li>1–4 Feb 2027 · Helsinki, Finland · <span class="countdown" data-start="2027-02-01" data-end="2027-02-04"></span></li>
+<li><strong>Recommendation:</strong> Arctic Defence Week is an invitation-only, four-day programme of curated meetings and company visits in Helsinki built around SecD-Day, which fits the profile&#x27;s Nordics priority and its preference for small, match-made formats, with the organiser covering the SecD-Day ticket and up to four nights&#x27; accommodation. However, the 14 December 2026 application deadline has passed, and no participant list, agenda or prices are published, so no specific Finnish targets can be named. It is worth pursuing only if late applications are still accepted and the organisers can confirm relevant Finnish partners and a technical agenda.</li>
+</ul>
+<p><a href="#profile-myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsinki/arctic-defence-week">Event website</a></p>
+<h3><a class="permalink" id="event-navyleaders_com_navy_tech_seabed_defence" href="#event-navyleaders_com_navy_tech_seabed_defence">Navy Tech &amp; Seabed Defence 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience, Topic</span></p>
+<p>Navy Tech &amp; Seabed Defence 2027 is a Gothenburg conference and exhibition for naval personnel, defence industry and undersea security specialists to address maritime threats and underwater infrastructure protection.</p>
+<ul>
+<li>2–4 Feb 2027 · Gothenburg, Sweden · <span class="countdown" data-start="2027-02-02" data-end="2027-02-04"></span></li>
+<li><strong>Recommendation:</strong> A three-day naval and seabed-defence conference in Gothenburg, in the company&#x27;s home market, with named speakers from the Swedish Navy, FOI, the European Defence Agency and NATO MARCOM and themes covering AI, autonomous/uncrewed systems and digital integration. That gives a credible route to Tier 1/2 organisations and a low travel burden. It is a naval/undersea-focused event with a partial exhibitor list, no stated matchmaking and unpublished prices and scale, so attendance should be conditioned on confirming who will be there and how meetings can be pre-booked.</li>
+</ul>
+<p><a href="#profile-navyleaders_com_navy_tech_seabed_defence">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://navyleaders.com/navy-tech-seabed-defence">Event website</a></p>
+<h3><a class="permalink" id="event-secd_day_messukeskus_com" href="#event-secd_day_messukeskus_com">SecD-Day Conference &amp; Exhibition 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience, Ecosystem</span></p>
+<p>A two-day curated conference and exhibition in Helsinki on defence, security, space and aviation, bringing together companies, public authorities, decision-makers and industry experts.</p>
+<ul>
+<li>2–3 Feb 2027 · Helsinki, Finland · <span class="countdown" data-start="2027-02-02" data-end="2027-02-03"></span></li>
+<li><strong>Recommendation:</strong> SecD-Day 2027 puts senior Finnish defence decision-makers and named targets such as Patria and Airbus Defence and Space on the programme, in a priority geography (Nordics) at low cost. The open questions are whether the Technology Stage actually covers edge AI, autonomy or DDIL topics, and whether there is any matchmaking mechanism beyond the 300-stand exhibition floor.</li>
+</ul>
+<p><a href="#profile-secd_day_messukeskus_com">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://secd-day.messukeskus.com">Event website</a></p>
+<h3><a class="permalink" id="event-defenceinwest_se" href="#event-defenceinwest_se">Defence inWest 2027</a></h3>
+<p><span class="badge go">Go</span> <span class="stat">medium confidence · Strong: Audience, Topic, Ecosystem, Access, Cost</span></p>
+<p>Defence inWest 2027 is a three-day defence conference in Trollhättan bringing defence, industry, academia and the public sector together to turn needs into practical capability.</p>
+<ul>
+<li>3–5 Feb 2027 · Trollhättan, Sweden · <span class="countdown" data-start="2027-02-03" data-end="2027-02-05"></span></li>
+<li><strong>Recommendation:</strong> Defence inWest 2027 is a strong fit: a Swedish defence conference where the Commander of the Swedish Air Force and the Swedish Armed Forces&#x27; Chief of Space are listed as speakers, SOFF is a partner, and the programme has an autonomous systems track on moving emerging technologies to operational capability plus procurement and supplier-qualification tracks, Challenge Rooms and pre-arranged matchmaking. Cost is low (SEK 695–1,695 per pass) and the venue is in the company&#x27;s first-priority geography. The binding constraint is the matchmaking registration deadline of 22 December 2026, two days away, with the 2027 exhibitor list and full programme still unpublished.</li>
+</ul>
+<p><a href="#profile-defenceinwest_se">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://defenceinwest.se">Event website</a></p>
+<h3><a class="permalink" id="event-sdsc_uk_co_uk" href="#event-sdsc_uk_co_uk">SDSC-UK 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience, Access</span></p>
+<p>SDSC-UK 2027 is a two-day, trade-only defence and security exhibition and conference in Birmingham bringing senior military, government, intelligence and industry leaders together with SME and specialist exhibitors.</p>
+<ul>
+<li>9–10 Feb 2027 · Birmingham, United Kingdom · <span class="countdown" data-start="2027-02-09" data-end="2027-02-10"></span></li>
+<li><strong>Recommendation:</strong> SDSC-UK 2027 is in the UK priority geography and offers confirmed access to UK MOD decision-makers through a CSOC/NAD Group industry day, one-to-one procurement meetings and structured networking. Audience and access fit are strong, but the 2027 programme and exhibitor list are unpublished and MOD Industry Day entry requires SC clearance and MOD sponsorship for non-UK attendees, so the call is to consider attendance subject to those gates.</li>
+</ul>
+<p><a href="#profile-sdsc_uk_co_uk">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.sdsc-uk.co.uk">Event website</a></p>
+<h3><a class="permalink" id="event-securityconference_org_en_msc" href="#event-securityconference_org_en_msc">Munich Security Conference 2027</a></h3>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>The Munich Security Conference is the world&#x27;s leading forum for debating international security policy, assembling senior decision-makers and thought leaders each February in Munich.</p>
+<ul>
+<li>12–14 Feb 2027 · Munich, Germany · <span class="countdown" data-start="2027-02-12" data-end="2027-02-14"></span></li>
+<li><strong>Recommendation:</strong> Skip. The Munich Security Conference is a senior policy forum of heads of state and ministers, not the technical requirement owners, primes or OEMs the profile targets, and the 2027 programme is unpublished. The only stated participation route, hosting an official side event, closed in October 2026, with no attendee registration or matchmaking described; this fits the profile&#x27;s low-fit policy talk-shop pattern.</li>
+</ul>
+<p><a href="#profile-securityconference_org_en_msc">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://securityconference.org/en/msc">Event website</a></p>
+<h3><a class="permalink" id="event-uk_dais_coriniumintelligence_com_government_uk" href="#event-uk_dais_coriniumintelligence_com_government_uk">Data, AI &amp; Security Summit UK 2027</a></h3>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>Government UK is a stage of the Data, AI &amp; Security Summit UK, a two-day London summit on 23-24 February 2027 for government, enterprise data, AI and security leaders.</p>
+<ul>
+<li>23–24 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-23" data-end="2027-02-24"></span></li>
+<li><strong>Recommendation:</strong> The summit is in London, a priority geography, and its digital-sovereignty and AI-governance tracks touch our themes, but the visible audience and speakers are civil-government and financial-services data leaders with no defence procurement, primes or machine makers named. The Go/No-Go test fails: we cannot name 2-3 target organisations to meet, and the large open summit offers no stated matchmaking, closed workshop or demo mechanism. Revisit only if the exhibitor list or agenda shows defence or industrial buyers.</li>
+</ul>
+<p><a href="#profile-uk_dais_coriniumintelligence_com_government_uk">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://uk-dais.coriniumintelligence.com/government-uk">Event website</a></p>
+<h3><a class="permalink" id="event-defenceiq_com_events_militaryhelicopter" href="#event-defenceiq_com_events_militaryhelicopter">International Military Helicopter 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience, Topic, Ecosystem</span></p>
+<p>International Military Helicopter 2027 is a three-day Defence IQ conference in London for military leaders, operators, procurement heads and industry experts in rotary-wing and uncrewed aviation.</p>
+<ul>
+<li>23–25 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-23" data-end="2027-02-25"></span></li>
+<li><strong>Recommendation:</strong> The event&#x27;s tracks on crewed-uncrewed teaming, autonomy, networked AI/data-fusion architectures and counter-UAS map closely onto the Sovereign Edge AI Platform, and the speaker list includes UK MoD armaments and helicopter programme leads, a Swedish Armed Forces helicopter wing commander, NSPA and NATO ISR Force. However, the full agenda and attendee list are unpublished, no pre-booked matchmaking is shown, and a commercial delegate pays £2,649 plus VAT for three days in London. Worth attending only if the organisers can confirm a meeting mechanism and the specific sessions where our buyers will be.</li>
+</ul>
+<p><a href="#profile-defenceiq_com_events_militaryhelicopter">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-militaryhelicopter">Event website</a></p>
+<h3><a class="permalink" id="event-space_comm_com" href="#event-space_comm_com">Space-Comm Expo Europe 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Ecosystem</span></p>
+<p>Space-Comm Expo Europe 2027 is a two-day trade event at ExCeL London for commercial space companies seeking government and defence access, with four conference theatres and an exhibition floor.</p>
+<ul>
+<li>24–25 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-24" data-end="2027-02-25"></span></li>
+<li><strong>Recommendation:</strong> Space-Comm Expo Europe 2027 brings UK defence and space organisations such as BAE Systems, the Ministry of Defence, Anduril, Leonardo, Babcock and Airbus to London, a priority geography, with free expo access and networking/roundtables. However, it is a space-sector trade show with no confirmed edge-AI, federated-learning or cUAS/ISR content, a large format, and unpublished roundtable topics, so fit depends on whether the right technical and requirement owners attend.</li>
+</ul>
+<p><a href="#profile-space_comm_com">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.space-comm.com">Event website</a></p>
+<h3><a class="permalink" id="event-enforcetac_com_en" href="#event-enforcetac_com_en">Enforce Tac 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Topic</span></p>
+<p>Enforce Tac 2027 is Germany&#x27;s leading trade fair for security and defence, bringing together trade visitors from government, armed forces, industry and research in Nuremberg under the theme Integrated Security for a Resilient Europe.</p>
+<ul>
+<li>1–3 Mar 2027 · Nuremberg, Germany · <span class="countdown" data-start="2027-03-01" data-end="2027-03-03"></span></li>
+<li><strong>Recommendation:</strong> Enforce Tac 2027 is a large German trade fair whose conference and zones cover defence electronics, sensors, architectures, C4ISR, EW and unmanned systems, with a trade-only audience that includes armed forces, procurement and ministries. Several watchlist-tier primes appear as speakers and a German-Nordic Defence Industry Dialogue is scheduled, but no Swedish or Tier 1/2 target is confirmed, the exhibitor list and programme are incomplete, and no matchmaking format is stated. Given the profile&#x27;s default against large trade shows, it is worth attending only as a targeted 1–2 day visit if specific meetings can be arranged.</li>
+</ul>
+<p><a href="#profile-enforcetac_com_en">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/all-about-the-exhibition">Event website</a></p>
+<h3><a class="permalink" id="event-omconf_com_future_indirect_fires" href="#event-omconf_com_future_indirect_fires">Future Indirect Fires Conference 2027</a></h3>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence · Strong: Audience</span></p>
+<p>A UK conference in mid February 2027 for military and industry delegates, featuring a speaker panel and exhibition on indirect fires.</p>
+<ul>
+<li>Mid February 2027; exact dates not stated · UK</li>
+<li><strong>Recommendation:</strong> The event is in the UK, a priority geography, and its stated audience includes requirements and acquisition officials from national procurement bodies plus senior military officers, which fits our buyer profile. Topics touch C4ISR and a strike drones study day, but the agenda is unpublished and no exhibitors or speakers are named, so we cannot yet name specific targets. Recommend consider pending the agenda and exhibitor list.</li>
+</ul>
+<p><a href="#profile-omconf_com_future_indirect_fires">Full profile</a> · <a target="_blank" rel="noopener noreferrer" href="https://omconf.com/future-indirect-fires">Event website</a></p>
+</section><article id="profile-techuk_org_events_digitalisation_and_automation_of_the_uk_border"><nav><a href="#index">← Event index</a></nav>
+<h1>Digitalisation and automation of the UK border</h1>
+<p>12 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-12" data-end="2027-01-12"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/digitalisation-and-automation-of-the-uk-border">Official site</a></p>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>A one-hour techUK presentation by the Director General of UK Border Force in London, in the priority UK geography, but with no published agenda, attendee list, price or meeting mechanism. The border technology and automation theme is adjacent to our security focus, yet nothing confirms AI, edge or model-lifecycle content, and the format offers no clear route to a conversation. Skip unless techUK can confirm a side meeting or a Q&amp;A with the speaker.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Speaker unnamed and no attendee list published</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Low: No agenda; theme is generic technology and automation</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small unknown">Unknown</span></td><td>-</td></tr>
+<tr><td>Access</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: some points inferred; No agenda or admission rules; meeting options unconfirmed</td></tr>
+<tr><td>Cost</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: No price or pass details published</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> A senior official from a UK security agency is confirmed as the speaker, which fits the priority UK geography and security track, but the facts show only that one speaker and no other attendees.</li><li><strong>Topic:</strong> The theme of border technology and automation is adjacent to our security and surveillance focus, but the facts do not confirm AI, edge or model-lifecycle content.</li><li><strong>Access:</strong> The only route shown is in-person registration for a one-hour presentation, with no matchmaking, workshop or meeting mechanism.</li><li><strong>Cost:</strong> A one-hour London event requires travel from Sweden for a single talk, and no price is published, so the likely payoff is low relative to the effort.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>12 January 2027, 14:00-15:00</td></tr>
+<tr><td>Location</td><td>London, United Kingdom; techUK, 10 St Bride St, EC4A 4AD</td></tr>
+<tr><td>Format</td><td>In-person event at techUK; no attendee or exhibitor figures given</td></tr>
+<tr><td>Organizer</td><td>techUK</td></tr>
+<tr><td>Registration</td><td>Sign up to book via techUK</td></tr>
+<tr><td>Website</td><td>techuk.org/events/digitalisation-and-automation-of-the-uk-border</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>12 January 2027: event, 14:00-15:00</li></ul>
+<details><summary>Uncertainties</summary>
+<ul><li>Price and admission rules, including whether techUK membership is required, are not published.</li><li>The speaker is not named and no agenda or running order is available.</li><li>No attendee or exhibitor list is given, so other buyers or partners cannot be confirmed.</li><li>It is unclear whether any Q&amp;A or side meeting with the Director General can be arranged.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-defenceiq_com_events_internationalarmouredvehicles"><nav><a href="#index">← Event index</a></nav>
+<h1>International Armoured Vehicles 2027</h1>
+<p>19–21 Jan 2027 · Farnborough, United Kingdom · <span class="countdown" data-start="2027-01-19" data-end="2027-01-21"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles">Official site</a></p>
+<p><span class="badge go">Go</span> <span class="stat">medium confidence</span></p>
+<p>The event is a strong fit on audience, topics and ecosystem: it is in the UK, lists senior military/government programme owners and OEMs, and has an Emerging Technologies track covering AI, autonomy and digital systems to operational capability. Access and cost are partial: it is a large three-day event with no stated matchmaking, and the standard pass is expensive, though an SME rate is available on enquiry. Recommend attending as a targeted delegate, settling the SME rate and meeting access first.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Full attendee list not published; sample only.</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Detailed agenda not published; track titles only.</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>High</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Agenda and matchmaking details not published.</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; SME rate and sponsorship costs unpublished.</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The event is in the UK and lists senior military, government programme owners and OEMs, including named UK MoD, British Army, DSTL and BAE Systems Hägglunds speakers that match the profile&#x27;s target types.</li><li><strong>Topic:</strong> The Emerging Technologies track explicitly covers AI, autonomy, robotics and digital systems moving to operational capability, which matches the profile&#x27;s focus on fielded AI and edge autonomy.</li><li><strong>Ecosystem:</strong> Named partners and speakers include multiple target organisations and OEMs, such as BAE Systems, QinetiQ, Babcock, BAE Systems Hägglunds, UK MoD, DSTL, NSPA and EDA.</li><li><strong>Access:</strong> The event offers an exhibition hall, 90-minute technical workshops and evening receptions, but no pre-booked B2B matchmaking or buyer meetings are stated, and the 1,600+ scale is larger than the preferred focused format.</li><li><strong>Cost:</strong> A three-day UK event with a high standard pass price but a military/government rate and an SME rate on enquiry; the payoff depends on securing meetings with the named target organisations, which is not confirmed.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>19-21 January 2027</td></tr>
+<tr><td>Location</td><td>Farnborough International Exhibition &amp; Conference Centre, Farnborough, UK</td></tr>
+<tr><td>Format</td><td>In-person; 1,600+ armour-relevant attendees; 55+ nations represented</td></tr>
+<tr><td>Organizer</td><td>IQPC</td></tr>
+<tr><td>Audience</td><td>Senior military and government leadership, programme owners, OEMs and solution providers</td></tr>
+<tr><td>Who can attend</td><td>Open to industry; military/government discounted rate only for serving military officers and government personnel; contractors, ex-military and universities not eligible; military/government passes subject to internal final approval.</td></tr>
+<tr><td>Registration</td><td>Open; &#x27;Register Now&#x27; and 2027 Registration links are live.</td></tr>
+<tr><td>Pricing</td><td>Paid; GBP 2,599 + 20% VAT standard, GBP 599 + VAT military/government; registration open</td></tr>
+<tr><td>Website</td><td>defenceiq.com/events-internationalarmouredvehicles</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>19-21 January 2027: International Armoured Vehicles 2027 takes place</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles/mediapartners">defenceiq.com/events-internationalarmouredvehicles/mediapartners</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles/opportunities">defenceiq.com/events-internationalarmouredvehicles/opportunities</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles/srspricing">defenceiq.com/events-internationalarmouredvehicles/srspricing</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-internationalarmouredvehicles/venue">defenceiq.com/events-internationalarmouredvehicles/venue</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Full attendee and exhibitor lists are not published; only a sample and partner list are shown.</li><li>Detailed agenda with session times requires an email download.</li><li>The SME special rate amount and eligibility criteria are not stated.</li><li>Exhibition and sponsorship package prices are not stated.</li><li>Whether specific target individuals will attend and whether meetings can be pre-booked is unclear.</li><li>The company&#x27;s eligibility for the military/government or SME rate is not confirmed.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-smgconferences_com_defence_uk_conference_maritime_reconnaissance"><nav><a href="#index">← Event index</a></nav>
+<h1>Maritime Reconnaissance and Surveillance Technology</h1>
+<p>26–27 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-26" data-end="2027-01-27"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnaissance">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>The London event puts senior naval/military decision-makers and watchlist primes (Leonardo, Rheinmetall, Kongsberg Satellite Services) in one place in a priority geography, and the agenda touches uncrewed systems, swarming and ISR. But it is maritime-focused, our core edge-AI/model-lifecycle pain is absent from the programme, and access is limited to networking breaks and paid sponsorship at roughly £2,500 per industry delegate with no stated attendee numbers. Worth attending only if specific partner meetings can be pre-arranged.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No named target organisations confirmed in the audience</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; Agenda covers adjacent themes but not edge AI or model lifecycle</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; Exhibitor list partial; sponsor roles do not confirm buyer meetings</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking, demo or workshop mechanism stated</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Attendee numbers and sponsorship prices not stated</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The audience is senior naval, military and government decision-makers in a priority geography, but the facts do not confirm our named target organisations or that they buy edge AI infrastructure.</li><li><strong>Topic:</strong> The programme covers uncrewed systems, swarming, ISR and interagency data-sharing that touch our focus, but not edge AI, model retraining, federated learning or DDIL.</li><li><strong>Ecosystem:</strong> Named watchlist primes and integrators — Leonardo, Rheinmetall and Kongsberg Satellite Services — are present as sponsors or exhibitors, giving partner and channel prospects.</li><li><strong>Access:</strong> Access is limited to networking lunches and coffee breaks plus paid sponsor/exhibit packages; no matchmaking, demo or workshop mechanism is stated.</li><li><strong>Cost:</strong> A two-day London conference at £2,498–£2,598 per industry delegate is a high cost against an unconfirmed payoff, though the UK location limits travel effort.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>26-27 January 2027</td></tr>
+<tr><td>Location</td><td>London, United Kingdom; Marriott Hotel Regents Park listed, but exact location not disclosed publicly</td></tr>
+<tr><td>Format</td><td>Two-day conference in London; no attendee or exhibitor numbers stated</td></tr>
+<tr><td>Organizer</td><td>SAE Media Group (SMi Group Ltd trading as SAE Media Group)</td></tr>
+<tr><td>Audience</td><td>Senior naval leaders, military operators, government stakeholders and industry experts in maritime surveillance and reconnaissance</td></tr>
+<tr><td>Who can attend</td><td>All registrations subject to approval; military/government rate requires working military/government email and excludes industry contractors or reservists</td></tr>
+<tr><td>Registration</td><td>Open; early-bird offer shown as register by 18 Dec 2026</td></tr>
+<tr><td>Pricing</td><td>Paid; standard £2,598, £2,498 by 18 Dec 2026; military/government £998/£1,098; host-nation VIP free</td></tr>
+<tr><td>Website</td><td>smgconferences.com/defence/uk/conference/Maritime-Reconnaissance</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>26 Jan 2027: conference day one</li><li>27 Jan 2027: conference day two</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnaissance">smgconferences.com/defence/uk/conference/Maritime-Reconnaissance</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnaissance/booknow">smgconferences.com/defence/uk/conference/Maritime-Reconnaissance/booknow</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Expected attendee and exhibitor numbers are not stated.</li><li>The exhibitor list shown is only partial (two exhibitors listed).</li><li>The full speaker list is not confirmed; the page says &#x27;Confirmed Speakers Include&#x27;.</li><li>Sponsorship and exhibition package prices are not stated.</li><li>No matchmaking, demo or workshop mechanism is stated.</li><li>Whether the named watchlist primes will have buyer or partner representatives available is unconfirmed.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-cityforum_co_uk_event_2027_digital_policing_summit"><nav><a href="#index">← Event index</a></nav>
+<h1>2027 Digital Policing Summit</h1>
+<p>27 Jan 2027 · London, UK · <span class="countdown" data-start="2027-01-27" data-end="2027-01-27"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.cityforum.co.uk/event/2027-digital-policing-summit">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>A one-day London summit whose speaker roster is dominated by UK policing and Home Office digital, data and AI decision-makers, which fits the UK priority geography and the profile&#x27;s interest in AI governance, scaling and data foundations. However, the buyers are police forces rather than the defence and security organisations named in the profile, and no matchmaking, demo or exhibitor mechanism is published. Worth attending only if UK policing/public safety is being opened as a channel; otherwise the go/no-go test rests on whether the named speakers can actually be reached.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No attendee numbers or delegate list published</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Only track titles and speakers are published, not session detail</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No sponsor or exhibitor list published</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No matchmaking, side-meeting or demo arrangements stated</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No attendee numbers or expected payoff data</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The speaker roster is made up of UK policing and government decision-makers with digital, data and AI remits, which fits the UK priority geography but is policing rather than the defence and security buyers named in the profile.</li><li><strong>Topic:</strong> The agenda covers Police AI at year one, responsible AI, scaling and data foundations, which overlaps with the profile&#x27;s AI governance and model-lifecycle interests, but there is no edge, DDIL or tactical-autonomy content.</li><li><strong>Ecosystem:</strong> Technology vendors serving policing AI are on the speaker list and could be partners or competitors, but no defence primes or organisations named in the profile appear.</li><li><strong>Access:</strong> Open registration and a one-day London format allow attendance and informal networking, but no matchmaking, demo or trial mechanism is stated and the speaker roster is fixed.</li><li><strong>Cost:</strong> One day in London at a modest ticket price is low effort, but the payoff depends on whether policing buyers are in scope and no attendee numbers are given.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>27 January 2027; listed 9:30am-6:30pm GMT</td></tr>
+<tr><td>Location</td><td>BT - One Braham, Braham Street, London, UK</td></tr>
+<tr><td>Format</td><td>One-day in-person summit; no attendee or exhibitor figures given</td></tr>
+<tr><td>Organizer</td><td>Cityforum Limited</td></tr>
+<tr><td>Audience</td><td>Police leaders, PCCs, government officials and agencies, technology companies and law enforcement specialists</td></tr>
+<tr><td>Who can attend</td><td>Police leaders, PCCs, government officials and agencies, technology companies and law enforcement specialists</td></tr>
+<tr><td>Registration</td><td>Open; industry tickets on sale, public sector register interest by email</td></tr>
+<tr><td>Pricing</td><td>Public sector places complimentary; industry tickets £350-£650 + VAT</td></tr>
+<tr><td>Website</td><td>https://www.cityforum.co.uk/event/2027-digital-policing-summit</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2027-01-27: 2027 Digital Policing Summit, London</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.cityforum.co.uk/event/2027-digital-policing-summit">cityforum.co.uk/event/2027-digital-policing-summit</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether UK policing and public safety is in scope alongside the defence and security targets named in the profile.</li><li>Expected attendee numbers and the mix of police digital/data leads versus vendors are not published.</li><li>No sponsor or exhibitor list is available, so the vendor landscape on the floor is unknown.</li><li>No matchmaking, side-meeting or demo mechanism is stated, so reaching named speakers is not guaranteed.</li><li>End time is inconsistent between the listing (6:30pm) and the checkout widget (16:30), and no registration deadline is given.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-techuk_org_events_ai_and_digitalisation_for_defence_avm_ola_fashade_cyber_and_specialist_operations_command"><nav><a href="#index">← Event index</a></nav>
+<h1>AI and digitalisation for defence: AVM Ola Fashade, Cyber and Specialist Operations Command</h1>
+<p>28 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">low confidence</span></p>
+<p>A 90-minute techUK member briefing in London (and online) on 28 January 2027, where a senior MOD digitalisation leader sets out how MOD programmes are driving AI adoption and the challenges of scaling it across defence. That is a direct hit on our UK priority geography and on the &#x27;prototype to operational capability&#x27; signal, and it is cheap to attend. But it is a single-speaker briefing with no published agenda, no registration or fee details and no matchmaking, so the concrete next step depends on whether we can get in the room and reach the speaker or MOD programme staff.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Low: no stated points; No attendee list or figures; audience described only generically</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No agenda or running order published beyond the session time</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Low: No exhibitor or attendee list; no organisations named beyond MOD and techUK</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No registration, booking or online access details published</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No fee stated; payoff of a single briefing is unconfirmed</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The speaker is a senior MOD digitalisation leader and therefore a requirement owner in a Tier 2 target, but the rest of the audience is described only as techUK members and industry partners, with no named buyers or decision-makers.</li><li><strong>Topic:</strong> The theme of scaling AI adoption across defence matches our &#x27;prototype to operational capability&#x27; signal, but nothing published confirms edge deployment, sovereign data, model lifecycle or CV/cUAS content.</li><li><strong>Ecosystem:</strong> Industry partners supporting the MOD digitalisation agenda are expected among techUK members, which is where primes and integrators would sit, but no specific organisations are named as present.</li><li><strong>Access:</strong> In-person attendance in London plus an online option and two named techUK defence contacts give a route in, but there is no matchmaking, no 1:1 format and no published registration mechanism.</li><li><strong>Cost:</strong> A 90-minute session with an online option is low effort, but the format is a single briefing rather than a workshop, demo or matchmaking session, so the likely payoff is discovery and trust rather than a concrete next step.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>28 January 2027, 10:00–11:30 (event data on the page)</td></tr>
+<tr><td>Location</td><td>London, United Kingdom, and online</td></tr>
+<tr><td>Format</td><td>In-person in London and online briefing for techUK members; no attendance figures given</td></tr>
+<tr><td>Organizer</td><td>techUK</td></tr>
+<tr><td>Audience</td><td>techUK members, including industry partners supporting the department&#x27;s digitalisation agenda</td></tr>
+<tr><td>Who can attend</td><td>techUK members; the session is a briefing to members</td></tr>
+<tr><td>Website</td><td>techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2027-01-28: event, 10:00–11:30 (event data on the page)</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command">techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether attendance requires techUK membership and whether our UK entity can attend or be invited as a guest.</li><li>No registration or booking information, and no fee stated.</li><li>No agenda or running order beyond the session time, so the depth of technical content on scaling and sustaining fielded AI is unknown.</li><li>No attendee list or figures, so it is unclear which primes, integrators or MOD programme owners will be present.</li><li>No details on how the online session is accessed or whether materials are shared afterwards.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-oceanautonomy_no_dark_drones"><nav><a href="#index">← Event index</a></nav>
+<h1>Dark Drones 2027</h1>
+<p>28–29 Jan 2027 · Trondheim, Norway · <span class="countdown" data-start="2027-01-28" data-end="2027-01-29"></span> · <a target="_blank" rel="noopener noreferrer" href="https://oceanautonomy.no/dark-drones">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Dark Drones 2027 is a focused two-day conference, workshop and live demo in Trondheim on operating and detecting drones in cold, dark conditions — a direct match for our cUAS, ISR and drone-fleet focus, in a priority geography. The blocker is access and audience evidence: admission is invitation-only, no participant, demonstrator or speaker list is published, and no prices or registration route are given, so the go/no-go test of naming 2–3 specific organisations to meet cannot yet be met. Worth pursuing if an invitation and a named attendee list can be secured.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No participant list; organisers withhold names and contacts</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Session and speaker details unpublished; only track titles given</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small unknown">Unknown</span></td><td>-</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Invitation-only; no registration link, deadline or prices</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Low: No prices, registration deadline or workshop schedule published</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> End-users are an explicit audience group, which fits our buyer profile, but no specific organisations or requirement owners are confirmed and participation is filtered by the organiser.</li><li><strong>Topic:</strong> The programme is built around operating and detecting drones in demanding cold, dark conditions, which maps directly onto our cUAS, tactical ISR and drone-fleet edge AI work.</li><li><strong>Access:</strong> There are usable meeting mechanisms — a workshop, a Demo Day and bookable meeting rooms — but entry is invitation-gated with no published route to request or plan attendance.</li><li><strong>Cost:</strong> A two-day, single-location format in Trondheim is a modest commitment from Sweden, but cost and time required cannot be weighed because pricing and the workshop schedule are unpublished.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>28-29 January 2027</td></tr>
+<tr><td>Location</td><td>Trondheim, Norway; Demo Day at Nyhavna pier</td></tr>
+<tr><td>Format</td><td>Two-day event with conference, workshop and demonstration; no attendee or exhibitor figures given.</td></tr>
+<tr><td>Organizer</td><td>Ocean Autonomy Cluster</td></tr>
+<tr><td>Audience</td><td>Industry experts, researchers and end-users; cluster members/partners and special invitees; others may request invitation.</td></tr>
+<tr><td>Who can attend</td><td>Open to Ocean Autonomy Cluster members and partners plus special invitees; others may request an invitation, but organizers reserve the right to select participants. Demo Day access only for registered attendees with ID.</td></tr>
+<tr><td>Registration</td><td>Invitation-based; registration required for Demo Day</td></tr>
+<tr><td>Pricing</td><td>Invitation-based admission; no prices given.</td></tr>
+<tr><td>Website</td><td>oceanautonomy.no/dark-drones</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2027-01-28: Conference</li><li>2027-01-29: Demo Day</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://oceanautonomy.no/dark-drones">oceanautonomy.no/dark-drones</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Which organisations and end-user units will actually attend; no participant or demonstrator list is published and names will not be shared.</li><li>Whether an invitation can be obtained, on what criteria, and by when.</li><li>Pass prices, if any, and the registration deadline.</li><li>Speaker organisations and full session content for the conference and the workshop.</li><li>Conference venue, which is not announced; only the Demo Day location is given.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-eda_europa_eu_news_and_events_events_2027_01_28_default_calendar_eda_annual_conference"><nav><a href="#index">← Event index</a></nav>
+<h1>EDA Annual Conference 2027</h1>
+<p>28 Jan 2027 · Brussels · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span> · <a target="_blank" rel="noopener noreferrer" href="https://eda.europa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conference">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>The EDA Annual Conference 2027 is a one-day Brussels event whose stated audience includes EU defence ministers, EU institutions, NATO, Ukraine and European defence industry leaders, with EDA and EU defence leadership speaking. It offers relevant EU/NATO Europe exposure and puts EDA, a Tier 3 watchlist target, in the room, but the published facts show no technical agenda, no named industry participants and no confirmed B2B matchmaking beyond b2match registration. It is worth considering only if the organisers confirm a technical or industry track and a workable way to book meetings with requirement owners or primes; otherwise it risks being a policy-level event.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Full speaker list and agenda unpublished</td></tr>
+<tr><td>Topic</td><td><span class="badge small unknown">Unknown</span></td><td>-</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No named industry participants or exhibitor list</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Low: Pass types, prices, deadline and matchmaking details unpublished</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Pass prices and venue unpublished</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The stated audience covers EU/NATO Europe and includes EDA as organiser, but it is composed mainly of ministers and policy institutions rather than technical requirement owners.</li><li><strong>Ecosystem:</strong> EDA, EU institutions, NATO and Ukraine are confirmed participants, and European defence industry leaders are listed generically, but no named primes, integrators or competitors are identified.</li><li><strong>Access:</strong> Registration is open through b2match, which could be a route to pre-booked meetings, but the facts do not confirm B2B matchmaking, side meetings or pass access.</li><li><strong>Cost:</strong> A one-day conference in Brussels is a limited time commitment, but pass prices and venue are unpublished, so cost cannot be fully weighed against the likely payoff.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>28 January 2027</td></tr>
+<tr><td>Location</td><td>Brussels; venue name not stated</td></tr>
+<tr><td>Organizer</td><td>European Defence Agency (EDA)</td></tr>
+<tr><td>Audience</td><td>Ministers of Defence, EU Member State representatives, EU institutions, NATO, Ukraine and European defence industry leaders</td></tr>
+<tr><td>Who can attend</td><td>No admission or vetting rules stated; registration is via the b2match event page</td></tr>
+<tr><td>Registration</td><td>Registration open via b2match</td></tr>
+<tr><td>Website</td><td>eda.europa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conference</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2027-01-28: EDA Annual Conference 2027, Brussels</li></ul>
+<details><summary>Uncertainties</summary>
+<ul><li>Agenda and session programme are unpublished, so technical relevance to edge AI, cUAS, ISR, DDIL or model lifecycle cannot be assessed.</li><li>Pass types, prices, registration deadline and venue are unpublished.</li><li>Full speaker and participating minister list is unpublished; no named industry companies are listed.</li><li>It is unclear whether b2match registration includes pre-booked B2B matchmaking or side meetings.</li><li>Admission or vetting rules for industry attendees are not stated.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-soff_se_event_forsvarsentreprenorsdagen_2027"><nav><a href="#index">← Event index</a></nav>
+<h1>Försvarsentreprenörsdagen 2027</h1>
+<p>28 Jan 2027 · Stockholm, Sweden · <span class="countdown" data-start="2027-01-28" data-end="2027-01-28"></span> · <a target="_blank" rel="noopener noreferrer" href="https://soff.se/event/forsvarsentreprenorsdagen-2027">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Försvarsentreprenörsdagen 2027 is a focused one-day Stockholm seminar organised by SOFF, a Tier 2 target organisation, with agency decision-makers and about 100 SMEs attending at low cost. It offers a company pitch and strong audience/ecosystem fit, but the programme is commercial rather than technical and pitch, speaker and agency details are unpublished. Consider attending, pending confirmation of which agencies attend and how the pitch works.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; No named agencies or speakers; preliminary programme only</td></tr>
+<tr><td>Topic</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: some points inferred; Detailed agenda unpublished; only preliminary programme</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; No participant list; only organiser and audience categories named</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; Pitch details and speaker list unpublished; no matchmaking stated</td></tr>
+<tr><td>Cost</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; Payoff depends on unnamed attendees and pending pitch details</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The seminar is aimed at Swedish defence authorities and agency decision-makers, matching the profile&#x27;s priority customer types, though no specific agencies are named.</li><li><strong>Topic:</strong> The stated focus is on smaller companies&#x27; market opportunities and cooperation, not on edge AI, model lifecycle, DDIL or cUAS/ISR themes.</li><li><strong>Ecosystem:</strong> SOFF, a Tier 2 target organisation, organises the event, and agency decision-makers plus larger established firms attend, giving access to customers and partners.</li><li><strong>Access:</strong> There is an in-person seminar with a company pitch opportunity and open registration, but no pre-booked matchmaking or confirmed speaker access is described.</li><li><strong>Cost:</strong> A one-day Stockholm seminar at SEK 3,400 for non-members is low cost and low effort for a Sweden-based company, with access to agency decision-makers and about 100 SMEs.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>28 January 2027, one day</td></tr>
+<tr><td>Location</td><td>Stockholm; specific venue not stated</td></tr>
+<tr><td>Format</td><td>In-person seminar; last year over 150 company representatives from nearly 100 SMEs</td></tr>
+<tr><td>Organizer</td><td>Säkerhets- och försvarsföretagen (SOFF)</td></tr>
+<tr><td>Audience</td><td>Defence entrepreneurs and SMEs, larger established firms, and agency decision-makers; open to non-members</td></tr>
+<tr><td>Who can attend</td><td>Open to non-members as well as members; aimed at companies wanting to grow in the defence market, companies not yet active there, larger established firms, and agency decision-makers</td></tr>
+<tr><td>Registration</td><td>Open – registration via the linked registration page</td></tr>
+<tr><td>Pricing</td><td>SOFF member SEK 1,700 excl. VAT; other company SEK 3,400 excl. VAT; registration open</td></tr>
+<tr><td>Website</td><td>soff.se/event/forsvarsentreprenorsdagen-2027</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>28 January 2027: Försvarsentreprenörsdagen 2027 seminar in Stockholm</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://soff.se/event/forsvarsentreprenorsdagen-2027">soff.se/event/forsvarsentreprenorsdagen-2027</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Venue name and address in Stockholm are not stated.</li><li>Only a preliminary programme PDF is published; detailed agenda is missing.</li><li>Registration deadline is not stated.</li><li>Pitch details, including format and selection, will be provided later.</li><li>Speaker and presenter list is not published.</li><li>Which specific Swedish defence agencies and decision-maker roles will attend is not named.</li><li>Whether the company qualifies for a pitch as an innovative company solution is not confirmed.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-techuk_org_events_home_office_digital_quarterly_session"><nav><a href="#index">← Event index</a></nav>
+<h1>Home Office Digital quarterly session</h1>
+<p>29 Jan 2027 · London, United Kingdom · <span class="countdown" data-start="2027-01-29" data-end="2027-01-29"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/home-office-digital-quarterly-session">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">low confidence</span></p>
+<p>A half-day techUK session hosted by Home Office Digital in London, in a priority geography, where a UK government buyer sets out its digital priorities and supplier engagement plans. It could advance discovery and reach with a public-sector buyer, but Home Office is not one of the profile&#x27;s named defence targets, the agenda and speakers are unconfirmed, and there is no matchmaking or technical track. Worth considering only if the Home Office&#x27;s AI and surveillance priorities line up with the company&#x27;s edge AI and cUAS focus.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Agenda, speakers and attendee numbers unconfirmed.</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Agenda and speakers not yet confirmed.</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Low: No named participants or exhibitor list.</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking or agenda detail published.</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Low: Ticket price and attendee numbers unstated.</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The host, Home Office Digital, is a UK government buyer in a priority geography, but it is not one of the profile&#x27;s named defence targets and the audience is described only generically.</li><li><strong>Topic:</strong> The session covers Home Office digital priorities, supplier innovation and lessons from AIM trials, which is adjacent to the profile&#x27;s AI-in-operation focus but not a technical programme on edge AI, DDIL or cUAS.</li><li><strong>Ecosystem:</strong> A government buyer and technology suppliers will be in the room, but no specific partners, competitors or prospects are named.</li><li><strong>Access:</strong> There is Q&amp;A and networking in a half-day in-person session, but no matchmaking, demo or speaking mechanism is described.</li><li><strong>Cost:</strong> A half-day in London is low effort in a priority geography, but ticket price is unstated and the payoff depends on an unconfirmed agenda and speakers.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>29 January 2027, 09:00-13:00</td></tr>
+<tr><td>Location</td><td>London, United Kingdom — techUK, 10 St Bride St, EC4A 4AD</td></tr>
+<tr><td>Format</td><td>In-person session; no attendee or exhibitor numbers given</td></tr>
+<tr><td>Organizer</td><td>techUK</td></tr>
+<tr><td>Audience</td><td>Technology companies of all sizes; public sector attendees also welcome</td></tr>
+<tr><td>Who can attend</td><td>Technology companies of all sizes; public sector attendees (government body, local authority, NHS organisation or other publicly funded service) book using an access code</td></tr>
+<tr><td>Registration</td><td>Tickets available; public sector attendees book using an access code obtained from the team</td></tr>
+<tr><td>Pricing</td><td>Tickets available; public sector attendees book with an access code; prices not stated</td></tr>
+<tr><td>Website</td><td>techuk.org event page for the Home Office Digital quarterly session</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2027-01-29: Home Office Digital quarterly session, 09:00-13:00</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/home-office-digital-quarterly-session">techuk.org/events/home-office-digital-quarterly-session</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Agenda and speakers are not yet confirmed, so the technical depth and seniority of Home Office attendees are unknown.</li><li>Ticket prices are not stated, so the cost of attending is unclear.</li><li>No attendee numbers or named participating organisations are given.</li><li>Home Office Digital is not one of the profile&#x27;s named defence targets; whether its priorities match the company&#x27;s edge AI and cUAS focus is unconfirmed.</li><li>No registration deadline or booking link is given.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week"><nav><a href="#index">← Event index</a></nav>
+<h1>Arctic Defence Week</h1>
+<p>1–4 Feb 2027 · Helsinki, Finland · <span class="countdown" data-start="2027-02-01" data-end="2027-02-04"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsinki/arctic-defence-week">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Arctic Defence Week is an invitation-only, four-day programme of curated meetings and company visits in Helsinki built around SecD-Day, which fits the profile&#x27;s Nordics priority and its preference for small, match-made formats, with the organiser covering the SecD-Day ticket and up to four nights&#x27; accommodation. However, the 14 December 2026 application deadline has passed, and no participant list, agenda or prices are published, so no specific Finnish targets can be named. It is worth pursuing only if late applications are still accepted and the organisers can confirm relevant Finnish partners and a technical agenda.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No participant or exhibitor list published</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No agenda or schedule published</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No list of participating companies or exhibitors</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Application deadline passed; selection timing unpublished</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No prices or agenda published</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The audience is Finnish defence and dual-use ecosystem players in the Helsinki region, which sits in the profile&#x27;s Nordics priority, but no specific buyers, requirement owners or decision-makers are named.</li><li><strong>Topic:</strong> SecD-Day&#x27;s defence, aviation, space and security remit overlaps the defence and security track, but no published agenda shows edge AI, cUAS, ISR, DDIL or model-sustainment themes.</li><li><strong>Ecosystem:</strong> The counterpart ecosystem is Finnish defence and aerospace industry, convened by its industry association and hosted by the City of Helsinki&#x27;s investment company, but no individual companies, primes or prospects are named.</li><li><strong>Access:</strong> The format — curated meetings and company visits tailored to the participant&#x27;s technology, with a SecD-Day ticket and accommodation covered — matches the profile&#x27;s high-value formats, but the 14 December 2026 application deadline has passed and selection is by invitation only.</li><li><strong>Cost:</strong> If selected, the organiser covers the conference ticket and up to four nights&#x27; accommodation for one person, leaving travel as the main cost, but no prices or agenda are published to judge the payoff against four days of time.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>1—4 February 2027, arranged around SecD-Day Conference &amp; Exhibition on 2-3 February 2027.</td></tr>
+<tr><td>Location</td><td>Helsinki, Finland; no specific venue is named on the page.</td></tr>
+<tr><td>Format</td><td>In-person programme of visits and curated meetings before and after SecD-Day; no participant numbers given.</td></tr>
+<tr><td>Organizer</td><td>Helsinki Partners, the investment attraction company owned by the City of Helsinki; SecD-Day is organised by PIA — Finnish Defence and Aerospace Industries.</td></tr>
+<tr><td>Audience</td><td>Companies seeking local companies, potential R&amp;D partners and other ecosystem players in the Helsinki region; participation by invitation only.</td></tr>
+<tr><td>Who can attend</td><td>Participation is by invitation only; companies register interest and all submissions are reviewed based on strategic fit and relevance, with limited capacity.</td></tr>
+<tr><td>Registration</td><td>Interest registration via the online form, with applications requested by Monday 14 December 2026 — a date that has now passed.</td></tr>
+<tr><td>Pricing</td><td>Invitation only; no prices published.</td></tr>
+<tr><td>Website</td><td>myhelsinki.fi Arctic Defence Week page with an interest-registration form.</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>1—4 February 2027: Arctic Defence Week in Helsinki.</li><li>2—3 February 2027: SecD-Day Conference &amp; Exhibition.</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsinki/arctic-defence-week">myhelsinki.fi/business/key-business-sectors/dual-use-helsinki/arctic-defence-week</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether late applications are still considered after the 14 December 2026 deadline, and when selection decisions are made.</li><li>Which Finnish companies, R&amp;D partners and SecD-Day exhibitors would actually be in the curated meetings.</li><li>The agenda and schedule of visits and meetings, and how they are matched to a participant&#x27;s technology.</li><li>Costs a selected participant would bear beyond travel.</li><li>Venue for Arctic Defence Week and SecD-Day.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-navyleaders_com_navy_tech_seabed_defence"><nav><a href="#index">← Event index</a></nav>
+<h1>Navy Tech &amp; Seabed Defence 2027</h1>
+<p>2–4 Feb 2027 · Gothenburg, Sweden · <span class="countdown" data-start="2027-02-02" data-end="2027-02-04"></span> · <a target="_blank" rel="noopener noreferrer" href="https://navyleaders.com/navy-tech-seabed-defence">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>A three-day naval and seabed-defence conference in Gothenburg, in the company&#x27;s home market, with named speakers from the Swedish Navy, FOI, the European Defence Agency and NATO MARCOM and themes covering AI, autonomous/uncrewed systems and digital integration. That gives a credible route to Tier 1/2 organisations and a low travel burden. It is a naval/undersea-focused event with a partial exhibitor list, no stated matchmaking and unpublished prices and scale, so attendance should be conditioned on confirming who will be there and how meetings can be pre-booked.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Scale and delegate list not published; counters show 0+</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Only theme headings given; no session-level agenda published</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Exhibitor and sponsor list only a partial sample</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking, meeting booking or pricing details stated</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Pass prices and event scale unpublished</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The stated audience includes naval leaders and programme decision-makers, and named speakers include the Chief of the Swedish Navy and an FOI division head, matching Tier 1/2 target types.</li><li><strong>Topic:</strong> Conference themes explicitly include AI, autonomous and uncrewed systems, digital integration and maritime domain awareness, which overlap with the platform&#x27;s edge AI and uncrewed-fleet focus, though no session is described as covering edge deployment or model lifecycle.</li><li><strong>Ecosystem:</strong> Named participants include FOI, the Swedish Navy, the European Defence Agency and NATO MARCOM, but the exhibitor sample shows no named primes from the target list and the full list is not shown.</li><li><strong>Access:</strong> Open registration to a three-day conference with technical sessions and networking gives a route to named speakers, but no pre-booked meeting or matchmaking mechanism is stated.</li><li><strong>Cost:</strong> A three-day event in Gothenburg, in the company&#x27;s home market, keeps travel cost low, but pass prices and event scale are unpublished so the likely payoff cannot be sized.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>2–4 February 2027</td></tr>
+<tr><td>Location</td><td>Gothenburg, Sweden</td></tr>
+<tr><td>Format</td><td>In-person conference and exhibition; fourth edition</td></tr>
+<tr><td>Audience</td><td>Naval personnel, defence industry, undersea security specialists, naval leaders, defence experts, programme decision-makers and industry innovators</td></tr>
+<tr><td>Who can attend</td><td>Naval personnel, military representatives, defence industry and undersea security specialists; no admission or vetting rules stated</td></tr>
+<tr><td>Registration</td><td>Open; site offers Register for the event and Register to attend</td></tr>
+<tr><td>Pricing</td><td>Registration open; pass types and prices not stated</td></tr>
+<tr><td>Website</td><td>https://navyleaders.com/navy-tech-seabed-defence</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2–4 February 2027: Navy Tech &amp; Seabed Defence 2027 takes place in Gothenburg, Sweden</li></ul>
+<details><summary>Uncertainties</summary>
+<ul><li>Actual scale: attendee, nation, exhibitor and speaker counters show 0+, so event size is unknown.</li><li>Pass types and prices are not published, so cost cannot be compared with the likely payoff.</li><li>The exhibitor and sponsor list is only a partial sample; it is unclear whether FMV, Saab, BAE Systems Bofors or other named targets will attend.</li><li>No matchmaking, buyer–supplier meetings or delegate list/app is mentioned, so the mechanism to reach specific people is unconfirmed.</li><li>The venue in Gothenburg and the organiser are not named.</li><li>The programme is naval and undersea-focused; it is unclear how much of it addresses air, land or industrial fleet applications.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-secd_day_messukeskus_com"><nav><a href="#index">← Event index</a></nav>
+<h1>SecD-Day Conference &amp; Exhibition 2027</h1>
+<p>2–3 Feb 2027 · Helsinki, Finland · <span class="countdown" data-start="2027-02-02" data-end="2027-02-03"></span> · <a target="_blank" rel="noopener noreferrer" href="https://secd-day.messukeskus.com">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>SecD-Day 2027 puts senior Finnish defence decision-makers and named targets such as Patria and Airbus Defence and Space on the programme, in a priority geography (Nordics) at low cost. The open questions are whether the Technology Stage actually covers edge AI, autonomy or DDIL topics, and whether there is any matchmaking mechanism beyond the 300-stand exhibition floor.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; Full attendee list and programme not published</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Programme is a preview; no AI or edge sessions confirmed</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Exhibitor list partial; programme preview only</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking or meeting format described in facts</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Payoff depends on unpublished programme content</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> Confirmed senior Finnish defence decision-makers and a named Tier 3 target (Patria) are on the programme, matching the Nordics priority geography.</li><li><strong>Topic:</strong> The event has a Technology Stage and training sessions on defence and security technology, but no confirmed content on edge AI, model lifecycle, autonomy, cUAS or DDIL.</li><li><strong>Ecosystem:</strong> Named targets Patria and Airbus Defence and Space appear alongside NATO bodies and a large exhibitor base, giving several concrete organisations to meet.</li><li><strong>Access:</strong> Access is through a paid ticket or partner invitation code, with exhibitors able to invite their own customers, but no pre-booked meetings or closed workshops are described.</li><li><strong>Cost:</strong> Two days in Helsinki for a EUR 200–250 ticket is low cost, but the 300-stand exhibition format is one the profile treats as a targeted visit rather than a primary channel.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>2–3 February 2027; open Tue 2 Feb 9 am–5 pm, Wed 3 Feb 9 am–4 pm.</td></tr>
+<tr><td>Location</td><td>Helsinki, Finland – Helsinki Expo and Convention Centre (Messukeskus).</td></tr>
+<tr><td>Format</td><td>In-person conference and exhibition; exhibition area over 17,000 m², over 300 exhibiting companies (340 listed).</td></tr>
+<tr><td>Organizer</td><td>Helsinki Expo and Convention Centre handles practical arrangements, sales and marketing on behalf of Finnish Defence and Aerospace Industries – PIA, which plans the programme.</td></tr>
+<tr><td>Audience</td><td>Companies, public authorities, decision-makers and industry experts; free for public authorities, sector students and media.</td></tr>
+<tr><td>Who can attend</td><td>Registration required for all; Messukeskus verifies registrants belong to the event&#x27;s target group and may reject registrations.</td></tr>
+<tr><td>Registration</td><td>Open – registration and ticket sales for 2027 are now open.</td></tr>
+<tr><td>Pricing</td><td>Paid ticket EUR 200 Early Bird (until 31 Oct 2026), regular EUR 250; free for public authorities, students and media; invitation code.</td></tr>
+<tr><td>Website</td><td>secd-day.messukeskus.com</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>2–3 February 2027: SecD-Day 2027 event days at Helsinki Expo and Convention Centre.</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://secd-day.messukeskus.com/for-companies">secd-day.messukeskus.com/for-companies</a>, <a target="_blank" rel="noopener noreferrer" href="https://secd-day.messukeskus.com/for-companies/participate">secd-day.messukeskus.com/for-companies/participate</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether the Technology Stage or Training Sessions cover edge AI, model lifecycle, autonomy, cUAS or DDIL communications.</li><li>The full programme with session times and the complete speaker list is not yet published.</li><li>The complete exhibitor list is not published, so the full set of primes and integrators present is unknown.</li><li>No B2B matchmaking, pre-booked meeting or closed end-user workshop format is described.</li><li>The event theme is stated inconsistently across pages, so the programme&#x27;s emphasis is unclear.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-defenceinwest_se"><nav><a href="#index">← Event index</a></nav>
+<h1>Defence inWest 2027</h1>
+<p>3–5 Feb 2027 · Trollhättan, Sweden · <span class="countdown" data-start="2027-02-03" data-end="2027-02-05"></span> · <a target="_blank" rel="noopener noreferrer" href="https://defenceinwest.se">Official site</a></p>
+<p><span class="badge go">Go</span> <span class="stat">medium confidence</span></p>
+<p>Defence inWest 2027 is a strong fit: a Swedish defence conference where the Commander of the Swedish Air Force and the Swedish Armed Forces&#x27; Chief of Space are listed as speakers, SOFF is a partner, and the programme has an autonomous systems track on moving emerging technologies to operational capability plus procurement and supplier-qualification tracks, Challenge Rooms and pre-arranged matchmaking. Cost is low (SEK 695–1,695 per pass) and the venue is in the company&#x27;s first-priority geography. The binding constraint is the matchmaking registration deadline of 22 December 2026, two days away, with the 2027 exhibitor list and full programme still unpublished.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: No attendee numbers; full speaker list not final</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Full programme not final; several themes are manufacturing-focused</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: 2027 exhibitor list unpublished; speaker list not final</td></tr>
+<tr><td>Access</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Matchmaking closes 22 December 2026; exhibition fully booked</td></tr>
+<tr><td>Cost</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: No attendee numbers; social event prices unstated</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> Senior figures from Tier 1 target organisations are listed as speakers, and the audience spans defence organisations, industry and the public sector, so target customers and decision-makers are present.</li><li><strong>Topic:</strong> The programme includes an autonomous systems theme on moving emerging technologies to operational capability and tracks on procurement and supplier qualification, matching the profile&#x27;s focus on fielded autonomy and routes to procurement.</li><li><strong>Ecosystem:</strong> Target organisations are present: SOFF as partner, the Swedish Armed Forces through senior speakers, and Volvo Group and Unibap Space Solutions as speakers, alongside a set of defence SMEs.</li><li><strong>Access:</strong> Pre-arranged matchmaking, Challenge Rooms with requirement owners, expert meetings and company dialogues at Nova Arena in Trollhättan give direct routes to buyers, though the matchmaking deadline is 22 December 2026.</li><li><strong>Cost:</strong> Conference passes cost SEK 695–1,695 excl. VAT for one to three days in Sweden, a low cost for three days of access to requirement owners and matchmaking.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>3–5 February 2027</td></tr>
+<tr><td>Location</td><td>Nova Arena, Innovatum District, Trollhättan, Sweden</td></tr>
+<tr><td>Format</td><td>In-person, three days; approximately 40 exhibition spaces; three core themes</td></tr>
+<tr><td>Organizer</td><td>IUC Väst</td></tr>
+<tr><td>Audience</td><td>Defence organisations, industry and SMEs, academia, public sector, policymakers, students and press</td></tr>
+<tr><td>Who can attend</td><td>Open to defence, industry, public sector, academia, students, policymakers and press; all register through the same form</td></tr>
+<tr><td>Registration</td><td>Open; matchmaking registration by 22 December 2026</td></tr>
+<tr><td>Pricing</td><td>Conference SEK 695/1,195/1,695 for 1/2/3 days excl. VAT; exhibitor packages fully booked</td></tr>
+<tr><td>Website</td><td>defenceinwest.se</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>22 December 2026: deadline to register for the matchmaking programme</li><li>Early January 2027: matchmaking registrants receive instructions and a link to the next step</li><li>January 2027: registered matchmaking participants are followed up to arrange matches</li><li>2 February 2027: Space Sweden Summit at Lilla Nova, Trollhättan</li><li>2 February 2027: Welcome Reception, 18:00–22:00, Nova Restaurang, Trollhättan</li><li>3 February 2027: Gala Dinner, 19:00–23:00, Nova Arena</li><li>4 February 2027: Dine Around Trollhättan from 19:00</li><li>3–5 February 2027: Defence inWest 2027</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://defenceinwest.se/exhibitors">defenceinwest.se/exhibitors</a>, <a target="_blank" rel="noopener noreferrer" href="https://defenceinwest.se/program/registration">defenceinwest.se/program/registration</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Matchmaking registration closes 22 December 2026, two days away; whether late registration or meetings can still be arranged is unclear.</li><li>The 2027 exhibitor list is not published and the shown list is partial; whether FMV, Saab, BAE Systems Bofors or Teracom take part is unknown.</li><li>The full speaker list and programme are not final, with more speakers and sessions to be announced.</li><li>No expected attendee numbers or participating countries are given.</li><li>Exhibition availability is inconsistent: one page says all spaces are fully booked while another describes how to request a space.</li><li>Prices for the social events and dinners are not stated.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-sdsc_uk_co_uk"><nav><a href="#index">← Event index</a></nav>
+<h1>SDSC-UK 2027</h1>
+<p>9–10 Feb 2027 · Birmingham, United Kingdom · <span class="countdown" data-start="2027-02-09" data-end="2027-02-10"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.sdsc-uk.co.uk">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>SDSC-UK 2027 is in the UK priority geography and offers confirmed access to UK MOD decision-makers through a CSOC/NAD Group industry day, one-to-one procurement meetings and structured networking. Audience and access fit are strong, but the 2027 programme and exhibitor list are unpublished and MOD Industry Day entry requires SC clearance and MOD sponsorship for non-UK attendees, so the call is to consider attendance subject to those gates.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>High</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Low: 2027 programme unpublished; only exhibitor categories</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Low: some points inferred; No 2027 exhibitors or sponsors named</td></tr>
+<tr><td>Access</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: SC clearance and MOD sponsorship for non-UK unconfirmed</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Payoff depends on gated MOD meetings; international travel</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The event brings UK MOD decision-makers and requirement owners, including the National Armaments Directorate and CSOC/NAD Group, into a trade-only defence audience.</li><li><strong>Topic:</strong> Exhibitor categories and the MOD special-projects day align broadly with AI, ISR, autonomous systems and secure communications, but the unpublished 2027 programme leaves edge AI, federated learning and DDIL specifics unconfirmed.</li><li><strong>Ecosystem:</strong> UK MOD is a confirmed customer presence, but no 2027 exhibitors, sponsors or partners are named, so competitor and partner presence is unconfirmed.</li><li><strong>Access:</strong> Direct access routes exist: one-to-one MOD procurement meetings, structured networking with CSOC/NAD Group team leaders, and the MOD Industry Day, though SC clearance and MOD sponsorship gate non-UK attendance.</li><li><strong>Cost:</strong> Ticket costs are modest and the event is a focused two-day UK event, but international travel and the value of the MOD Industry Day fee depend on securing the gated meetings.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>9 &amp; 10 February 2027</td></tr>
+<tr><td>Location</td><td>The NEC, Birmingham, United Kingdom</td></tr>
+<tr><td>Format</td><td>In-person, two-day event; SDSC-UK 2026 convened over 1,300 senior leaders and 90+ exhibitors</td></tr>
+<tr><td>Organizer</td><td>Three Counties Defence And Security (Trading) Limited (CRN: 09316471)</td></tr>
+<tr><td>Audience</td><td>Trade and professional visitors only, 18+; defence, government, military, law enforcement, intelligence and industry</td></tr>
+<tr><td>Who can attend</td><td>Trade and professional visitors aged 18+; MOD Industry Day requires minimum SC clearance and is open to UK, 5EYES, NATO and NATO Global Partner military, OGD and trade visitors, with MOD sponsorship for non-UK; exhibition open to 5EYES, NATO and NATO Global Partner trade visitors with a genuine defence and security interest</td></tr>
+<tr><td>Registration</td><td>Open; registration must be in advance, with strictly no admissions on the day</td></tr>
+<tr><td>Pricing</td><td>Paid: exhibition £59.50 + VAT, MOD Industry Day £425 + VAT; registration open</td></tr>
+<tr><td>Website</td><td>sdsc-uk.co.uk</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>9-10 February 2027: SDSC-UK 2027 at The NEC, Birmingham</li><li>22 January 2027, 23.59: deadline for all MOD Special Projects Industry Day applications</li><li>29 January 2027, 23.59: payment deadline for MOD Industry Day places</li><li>9 February 2027, 23:59: SDSC-UK Exhibition registration closing date</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.sdsc-uk.co.uk/admission-policy">sdsc-uk.co.uk/admission-policy</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.sdsc-uk.co.uk/exhibiting">sdsc-uk.co.uk/exhibiting</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether the company can meet the minimum SC clearance and obtain MOD sponsorship as a non-UK organisation with a UK entity for the MOD Industry Day and one-to-one procurement meetings.</li><li>The 2027 conference programme and named exhibitors are unpublished, so edge AI, federated learning, DDIL and specific prime or partner presence cannot be confirmed.</li><li>Whether one-to-one procurement meetings are available to an infrastructure-layer supplier and whether slots remain open before the 22 January 2027 application deadline.</li><li>Conflicting 2026/2027 event naming and registration dates, plus implausible exhibitor counters, reduce confidence in logistics.</li><li>The value of exhibition-only attendance if MOD Industry Day eligibility is not secured.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-securityconference_org_en_msc"><nav><a href="#index">← Event index</a></nav>
+<h1>Munich Security Conference 2027</h1>
+<p>12–14 Feb 2027 · Munich, Germany · <span class="countdown" data-start="2027-02-12" data-end="2027-02-14"></span> · <a target="_blank" rel="noopener noreferrer" href="https://securityconference.org/en/msc">Official site</a></p>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>Skip. The Munich Security Conference is a senior policy forum of heads of state and ministers, not the technical requirement owners, primes or OEMs the profile targets, and the 2027 programme is unpublished. The only stated participation route, hosting an official side event, closed in October 2026, with no attendee registration or matchmaking described; this fits the profile&#x27;s low-fit policy talk-shop pattern.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No attendee list or programme; audience is policy-level.</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Low: Programme and speakers unpublished; only broad themes listed.</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small unknown">Unknown</span></td><td>-</td></tr>
+<tr><td>Access</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: Side-event hosting closed; registration and matchmaking not stated.</td></tr>
+<tr><td>Cost</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: some points inferred; Pass prices unpublished; format is a large policy conference.</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The audience is senior policy decision-makers, not the technical requirement owners, primes or OEMs the profile targets.</li><li><strong>Topic:</strong> Only broad Defense and Technology themes are listed; no confirmed sessions on edge AI, cUAS, DDIL or model lifecycle.</li><li><strong>Access:</strong> The only stated participation route, hosting an official side event, closed in October 2026, and no attendee registration or matchmaking is described.</li><li><strong>Cost:</strong> A three-day, 800-person in-person policy conference in Munich implies high effort for a policy audience, with no stated route to technical buyers.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>February 12 to 14, 2027 (63rd Munich Security Conference)</td></tr>
+<tr><td>Location</td><td>Munich, Germany; Hotel Bayerischer Hof and Rosewood</td></tr>
+<tr><td>Format</td><td>In-person; assembles more than 800 senior decision-makers and thought leaders from around the world</td></tr>
+<tr><td>Audience</td><td>Heads of State, ministers, and leaders from international and non-governmental organizations, business, media, academia and civil society</td></tr>
+<tr><td>Registration</td><td>Side-event hosting application period closed (deadline October 18, 2026); attendee registration not stated</td></tr>
+<tr><td>Website</td><td>securityconference.org/en/msc</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>February 12–14, 2027: 63rd Munich Security Conference in Munich</li></ul>
+<details><summary>Uncertainties</summary>
+<ul><li>Attendee registration process and pass prices are not published.</li><li>The 2027 programme, agenda and speaker list are not published.</li><li>The full list of side events and host organisations is not published.</li><li>No exhibitor or participant list is published, so target organisations cannot be confirmed.</li><li>Attendee figure is inconsistent: more than 800 versus more than 450.</li><li>Whether any defence procurement or technical sessions will be included is unknown.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-uk_dais_coriniumintelligence_com_government_uk"><nav><a href="#index">← Event index</a></nav>
+<h1>Data, AI &amp; Security Summit UK 2027</h1>
+<p>23–24 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-23" data-end="2027-02-24"></span> · <a target="_blank" rel="noopener noreferrer" href="https://uk-dais.coriniumintelligence.com/government-uk">Official site</a></p>
+<p><span class="badge skip">Skip</span> <span class="stat">medium confidence</span></p>
+<p>The summit is in London, a priority geography, and its digital-sovereignty and AI-governance tracks touch our themes, but the visible audience and speakers are civil-government and financial-services data leaders with no defence procurement, primes or machine makers named. The Go/No-Go test fails: we cannot name 2-3 target organisations to meet, and the large open summit offers no stated matchmaking, closed workshop or demo mechanism. Revisit only if the exhibitor list or agenda shows defence or industrial buyers.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Audience described generically; no defence buyers named</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Full agenda with session times unpublished</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small weak">Weak fit</span></td><td>Medium: Exhibitor list partial; no defence names shown</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; No matchmaking or session details published</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Low: Pass prices and agenda unpublished</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The audience is UK government and public-sector data/AI leaders plus enterprise data and security leaders, which touches the UK priority geography but shows no defence procurement or prime-contractor buyers.</li><li><strong>Topic:</strong> Sovereignty, AI governance and scaling AI into delivery overlap with sovereign AI and assurance, but the programme is enterprise and public-service data AI, with no edge, tactical, cUAS, ISR or model-lifecycle content.</li><li><strong>Ecosystem:</strong> No defence primes, procurement agencies or machine makers are named; the visible participants are financial-services and civil-government data leaders, and the 50+ exhibitors are unnamed.</li><li><strong>Access:</strong> Open registration and one pass covering all four stages make attendance easy, but no matchmaking, closed workshops, demo slots or buyer meetings are stated.</li><li><strong>Cost:</strong> Two days in London fit the UK priority geography and the profile&#x27;s short-visit rule for large shows, but price is unpublished and the 500+ attendee summit format offers limited payoff without named targets.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>23-24 February 2027; the Government UK stage takes place on 24 February 2027.</td></tr>
+<tr><td>Location</td><td>TOGETHER at 88 Wood Street, London, United Kingdom.</td></tr>
+<tr><td>Format</td><td>In-person; 500+ attendees, 200+ speakers, 50+ exhibits.</td></tr>
+<tr><td>Organizer</td><td>Corinium Intelligence (event site and inquiries@coriniumintel.com contact address).</td></tr>
+<tr><td>Audience</td><td>Government and public sector leaders, alongside enterprise data, AI and security leaders.</td></tr>
+<tr><td>Who can attend</td><td>No eligibility or vetting rules are stated; attendees register through the event site.</td></tr>
+<tr><td>Registration</td><td>Open — the page carries &#x27;Register Now&#x27; links.</td></tr>
+<tr><td>Pricing</td><td>One registration covers all four stages; prices are not stated.</td></tr>
+<tr><td>Website</td><td>uk-dais.coriniumintelligence.com/government-uk</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>23-24 February 2027: Data, AI &amp; Security Summit UK, London.</li><li>24 February 2027: Government UK stage day in London.</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://uk-dais.coriniumintelligence.com/government-uk">uk-dais.coriniumintelligence.com/government-uk</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Pass prices and ticket categories are unpublished, so cost cannot be assessed.</li><li>The full agenda with session times is unpublished; defence or security content cannot be confirmed.</li><li>The exhibitor list is partial and none of the 50+ claimed exhibitors is named, so defence primes or machine makers may or may not be present.</li><li>No matchmaking, closed-door sessions or demo mechanisms are stated.</li><li>No eligibility or vetting rules are stated, so the audience may be mostly civil government and enterprise rather than defence.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-defenceiq_com_events_militaryhelicopter"><nav><a href="#index">← Event index</a></nav>
+<h1>International Military Helicopter 2027</h1>
+<p>23–25 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-23" data-end="2027-02-25"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-militaryhelicopter">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>The event&#x27;s tracks on crewed-uncrewed teaming, autonomy, networked AI/data-fusion architectures and counter-UAS map closely onto the Sovereign Edge AI Platform, and the speaker list includes UK MoD armaments and helicopter programme leads, a Swedish Armed Forces helicopter wing commander, NSPA and NATO ISR Force. However, the full agenda and attendee list are unpublished, no pre-booked matchmaking is shown, and a commercial delegate pays £2,649 plus VAT for three days in London. Worth attending only if the organisers can confirm a meeting mechanism and the specific sessions where our buyers will be.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: No attendee list; attendee numbers inconsistent across pages</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Full agenda not published; only track titles are shown</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Exhibitor list partial; only sponsor/partner tiers published</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking or CFP described; pass contents unclear</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Pass contents and discount terms unclear</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The speaker roster confirms serving military operators and procurement/requirement owners from the UK, Sweden, NATO and other priority geographies, which are the buyer types the profile targets.</li><li><strong>Topic:</strong> Several tracks address the profile&#x27;s focus areas directly: MUM-T, autonomy and launched effects, networked AI/data-fusion and resilient communications, counter-UAS/EW, and mission sensors and integration.</li><li><strong>Ecosystem:</strong> Primes and integrators named on the profile&#x27;s watchlist are prominent as partners and sponsors, giving both partner and competitor visibility.</li><li><strong>Access:</strong> The format offers workshops, demonstrations, small-group discussions, closed-door briefings and receptions, but no pre-booked matchmaking or open speaking route is shown, so reaching named buyers depends on informal networking.</li><li><strong>Cost:</strong> A three-day London conference at £2,649 plus VAT per commercial delegate is a high outlay against an unconfirmed meeting mechanism, and the free military/government pass excludes contractors.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>23-25 February 2027</td></tr>
+<tr><td>Location</td><td>Novotel London West, Hammersmith, London, United Kingdom</td></tr>
+<tr><td>Format</td><td>In-person; 700+ attendees from 50+ nations; 26th annual edition; 15+ hours of networking</td></tr>
+<tr><td>Organizer</td><td>IQPC (Defence IQ)</td></tr>
+<tr><td>Audience</td><td>Military leaders, operators, procurement heads and industry experts from the global rotary-wing community</td></tr>
+<tr><td>Who can attend</td><td>Open to all; military and government discounted rates apply to serving military officers and government personnel only — contractors, ex-military and universities are not eligible; all Military/Government Delegate Passes are subject to internal, final approval</td></tr>
+<tr><td>Registration</td><td>Open — registration via the 2027 Registration page</td></tr>
+<tr><td>Pricing</td><td>Conference Pass £2,649-£2,849 + 20% UK VAT; Military/Government Delegate Pass £0.00 subject to approval</td></tr>
+<tr><td>Website</td><td>defenceiq.com/events-militaryhelicopter</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>29 January 2027: register and pay by this date for the reduced Conference Pass price of £2,649.00 + VAT</li><li>23-25 February 2027: International Military Helicopter 2027, Novotel London West, London</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-militaryhelicopter">defenceiq.com/events-militaryhelicopter</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-militaryhelicopter/opportunities">defenceiq.com/events-militaryhelicopter/opportunities</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.defenceiq.com/events-militaryhelicopter/srspricing">defenceiq.com/events-militaryhelicopter/srspricing</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>The full agenda is not published, so the specific sessions and speakers on MUM-T, autonomy and networked AI architectures cannot be confirmed.</li><li>No attendee list is available and attendee numbers are quoted inconsistently (700+ vs 800+).</li><li>The exhibitor list is only partial, so the full set of primes and integrators present is unknown.</li><li>No pre-booked B2B matchmaking, meeting service or call for papers is described.</li><li>What the Conference Pass includes (sessions, workshops, briefings, networking, catering) is not stated.</li><li>Discount terms differ between the homepage and the pricing page.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-space_comm_com"><nav><a href="#index">← Event index</a></nav>
+<h1>Space-Comm Expo Europe 2027</h1>
+<p>24–25 Feb 2027 · London, United Kingdom · <span class="countdown" data-start="2027-02-24" data-end="2027-02-25"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.space-comm.com">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Space-Comm Expo Europe 2027 brings UK defence and space organisations such as BAE Systems, the Ministry of Defence, Anduril, Leonardo, Babcock and Airbus to London, a priority geography, with free expo access and networking/roundtables. However, it is a space-sector trade show with no confirmed edge-AI, federated-learning or cUAS/ISR content, a large format, and unpublished roundtable topics, so fit depends on whether the right technical and requirement owners attend.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Agenda and audience breakdown not final; space-sector focus.</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Most sessions TBC; no edge-AI track confirmed.</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Exhibitor list partial; full agenda not final.</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Roundtable topics and exhibitor/sponsorship prices unpublished.</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; Exhibitor/sponsorship prices unpublished; agenda incomplete.</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The event confirms UK government, military and defence-prime participation, but the audience is framed around the commercial space sector rather than edge-AI buyers.</li><li><strong>Topic:</strong> The programme is built around space commerce, space technology and space security; it touches defence and technology but does not confirm the edge-AI, federated-learning or cUAS/ISR themes the company focuses on.</li><li><strong>Ecosystem:</strong> Multiple named target organisations are present as sponsors, exhibitors and speakers, including BAE Systems, Anduril, Leonardo, Babcock, Airbus and UK government bodies.</li><li><strong>Access:</strong> There are networking and small-group roundtable formats, but no pre-booked matchmaking is listed and the six exclusive roundtables are unnamed, so access to the right buyers is uncertain.</li><li><strong>Cost:</strong> Entry can be free with an Expo Pass and London is in a priority geography, but the event is a large two-day trade show with a space-sector focus, so payoff for an edge-AI platform is uncertain.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>24-25 February 2027</td></tr>
+<tr><td>Location</td><td>ExCeL London, London, United Kingdom</td></tr>
+<tr><td>Format</td><td>In-person trade event; 120+ sessions across four theatres; 250+ exhibitors claimed; 30%+ international audience.</td></tr>
+<tr><td>Organizer</td><td>Hub Exhibitions</td></tr>
+<tr><td>Audience</td><td>Trade audience; no under-18s onsite; government, military and press attend free after verification.</td></tr>
+<tr><td>Who can attend</td><td>Trade event; under-18s not permitted; government, military and press free after verification; students free on Day 2 afternoon only.</td></tr>
+<tr><td>Registration</td><td>Open; Conference Pass on sale and Expo Pass registration available.</td></tr>
+<tr><td>Pricing</td><td>Free Expo Pass; Conference Pass £399 + VAT early-bird, £499 full; VIP £999 + VAT; free for government, military, press and students (Day 2 afternoon).</td></tr>
+<tr><td>Website</td><td>space-comm.com</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>13 January 2027: early-bird Conference Pass price ends</li><li>14 January 2027: full Conference Pass price £499 + VAT begins</li><li>23 February 2027: ISAM27 co-located conference at ExCeL London</li><li>24-25 February 2027: Space-Comm Expo Europe 2027</li><li>25 February 2027: student entry opens at 12:00</li><li>Before Christmas 2026: 100+ more speakers to be announced</li><li>Before February 2027: 100+ more sessions added</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.space-comm.com/faqs">space-comm.com/faqs</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.space-comm.com/pricing">space-comm.com/pricing</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether the defence and national security sessions will address edge AI, computer vision, federated learning or cUAS/ISR rather than space policy and space systems.</li><li>Which specific UK MOD, Dstl, DE&amp;S or prime-contractor requirement owners will attend and whether they are accessible.</li><li>Names and topics of the six exclusive roundtables, and whether they can be joined without a full conference pass.</li><li>Whether the 250+ exhibitor claim is accurate; the published list is partial and counts conflict.</li><li>Whether any pre-booked matchmaking or buyer meetings are offered.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-enforcetac_com_en"><nav><a href="#index">← Event index</a></nav>
+<h1>Enforce Tac 2027</h1>
+<p>1–3 Mar 2027 · Nuremberg, Germany · <span class="countdown" data-start="2027-03-01" data-end="2027-03-03"></span> · <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/all-about-the-exhibition">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>Enforce Tac 2027 is a large German trade fair whose conference and zones cover defence electronics, sensors, architectures, C4ISR, EW and unmanned systems, with a trade-only audience that includes armed forces, procurement and ministries. Several watchlist-tier primes appear as speakers and a German-Nordic Defence Industry Dialogue is scheduled, but no Swedish or Tier 1/2 target is confirmed, the exhibitor list and programme are incomplete, and no matchmaking format is stated. Given the profile&#x27;s default against large trade shows, it is worth attending only as a targeted 1–2 day visit if specific meetings can be arranged.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No named target organisations; exhibitor list only partial</td></tr>
+<tr><td>Topic</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: Full 2027 programme not yet published</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Exhibitor list partial; named roles mostly communications</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking stated; programme unpublished</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Low: some points inferred; Ticket and stand prices not published</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The trade-only audience includes armed forces, procurement and ministries, which matches the buyer types sought, but no specific target organisation is confirmed as attending.</li><li><strong>Topic:</strong> The conference tracks and zones cover defence electronics, sensors, architectures, C4ISR, EW and unmanned systems, which match the platform&#x27;s focus areas.</li><li><strong>Ecosystem:</strong> Several watchlist-tier primes appear as speakers or leadership, but no Tier 1/2 or Swedish target is confirmed and the named roles are mostly communications rather than technical.</li><li><strong>Access:</strong> Conference tickets, stages, live-demo areas and a delegation area give ways to meet buyers, but no pre-booked matchmaking or hosted-buyer format is stated.</li><li><strong>Cost:</strong> A three-day, ten-hall trade fair in Nuremberg is a large-format commitment, and ticket and stand prices are not published, so the payoff is hard to weigh against the effort.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>1–3 March 2027</td></tr>
+<tr><td>Location</td><td>Exhibition Centre Nuremberg, Nuremberg, Germany</td></tr>
+<tr><td>Format</td><td>In-person trade fair; 2027: ten halls, around 86,000 m²; 2026: 1,400+ exhibitors, 26,500 visitors</td></tr>
+<tr><td>Organizer</td><td>NürnbergMesse GmbH</td></tr>
+<tr><td>Audience</td><td>Trade visitors only, 18+, from police, armed forces, intelligence, ministries, procurement, industry and research</td></tr>
+<tr><td>Who can attend</td><td>Trade visitors only, 18+; police, armed forces, intelligence, ministries, procurement, industry, research and associations; visitors from countries under EU/German arms embargo excluded</td></tr>
+<tr><td>Registration</td><td>Open; tickets sold online only and each registration individually reviewed</td></tr>
+<tr><td>Pricing</td><td>Online-only tickets; admission-restricted and individually reviewed; fair and conference tickets available; prices not shown</td></tr>
+<tr><td>Website</td><td>www.enforcetac.com</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>1–3 March 2027: Enforce Tac 2027</li><li>1–2 March 2027: Enforce Tac Conference</li><li>1 March 2027: German-Nordic Defence Industry Dialogue</li><li>2 March 2027: DHPol Weapons and Protective Equipment Conference</li><li>2 March 2027: Forum Tactical Medicine, Special Operations Forum, EPTK and UAV DACH meeting</li><li>25–28 February 2027: exhibitor assembly</li><li>3–5 March 2027: dismantling</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/faq">enforcetac.com/en/faq</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/press/press-releases/2026/02/bdsv-as-institutional-sponsor">enforcetac.com/en/press/press-releases/2026/02/bdsv-as-institutional-sponsor</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/press/press-releases/2026/12/ten-exhibition-halls-new-hall-layout-czech-republic-partner-country">enforcetac.com/en/press/press-releases/2026/12/ten-exhibition-halls-new-hall-layout-czech-republic-partner-country</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/programme/conference">enforcetac.com/en/programme/conference</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.enforcetac.com/en/visit">enforcetac.com/en/visit</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>Whether any Swedish or Tier 1/2 target organisations (e.g. FMV, Swedish Armed Forces, Saab, FOI) will attend is not stated.</li><li>The full exhibitor list is not shown, so relevant OEMs and integrators cannot be identified.</li><li>The full 2027 conference agenda is not yet published, so the depth of edge-AI, model-lifecycle or sovereign-data content is unknown.</li><li>Ticket and stand prices, and any registration deadline, are not stated.</li><li>No pre-booked B2B matchmaking or hosted-buyer format is mentioned.</li><li>Reported 2026 exhibitor and visitor figures differ across pages, and 2027 hall/space figures are inconsistent.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article>
+<article id="profile-omconf_com_future_indirect_fires"><nav><a href="#index">← Event index</a></nav>
+<h1>Future Indirect Fires Conference 2027</h1>
+<p>Mid February 2027; exact dates not stated · UK · <a target="_blank" rel="noopener noreferrer" href="https://omconf.com/future-indirect-fires">Official site</a></p>
+<p><span class="badge consider">Consider</span> <span class="stat">medium confidence</span></p>
+<p>The event is in the UK, a priority geography, and its stated audience includes requirements and acquisition officials from national procurement bodies plus senior military officers, which fits our buyer profile. Topics touch C4ISR and a strike drones study day, but the agenda is unpublished and no exhibitors or speakers are named, so we cannot yet name specific targets. Recommend consider pending the agenda and exhibitor list.</p>
+<h3>Fit</h3>
+<table><thead><tr><th>Criterion</th><th>Rating</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Audience</td><td><span class="badge small strong">Strong fit</span></td><td>Medium: some points inferred; No named attendees or organisations; agenda unpublished.</td></tr>
+<tr><td>Topic</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: Agenda unpublished; only high-level themes and study days stated.</td></tr>
+<tr><td>Ecosystem</td><td><span class="badge small unknown">Unknown</span></td><td>-</td></tr>
+<tr><td>Access</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: No matchmaking or agenda details; exhibition is paid.</td></tr>
+<tr><td>Cost</td><td><span class="badge small partial">Partial fit</span></td><td>Medium: some points inferred; Exact dates, venue and sponsorship prices unpublished.</td></tr>
+</tbody></table>
+<h3>Why these ratings</h3>
+<ul><li><strong>Audience:</strong> The stated audience of acquisition officials from national procurement bodies and senior military officers in the UK matches our target buyer roles in a priority geography.</li><li><strong>Topic:</strong> Themes such as C4ISR and a strike drones study day touch our ISR and drone focus, but indirect fires, mortars and industrial-base topics do not address edge AI lifecycle or sovereign data.</li><li><strong>Access:</strong> Registration is open and the event offers study days, a speaker panel and a breakout/exhibition area, but no pre-booked matchmaking or demo/trial mechanism is stated.</li><li><strong>Cost:</strong> A £1650+VAT industry pass and UK travel are a moderate cost for a focused ~300-person event, but the payoff depends on unpublished agenda and exhibitor details.</li></ul>
+<h3>Key facts</h3>
+<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<tr><td>Dates</td><td>Mid February 2027; exact dates not stated</td></tr>
+<tr><td>Location</td><td>UK; exact location only on request or to registered attendees</td></tr>
+<tr><td>Format</td><td>In-person; approximately 40 exhibits; 2024 event had just over 300 attendees and 38 exhibitors</td></tr>
+<tr><td>Organizer</td><td>Omega Conferences &amp; Events, in conjunction with the Joint Military Training &amp; Simulation Conference (JMTS)</td></tr>
+<tr><td>Audience</td><td>Requirements and acquisition officials from Land Systems divisions on national procurement bodies, senior military officers, and senior industry management</td></tr>
+<tr><td>Who can attend</td><td>Industry and military/government delegates; venue location only on request or to registered attendees</td></tr>
+<tr><td>Registration</td><td>Open; registration link provided</td></tr>
+<tr><td>Pricing</td><td>Paid industry and free Mil/Govt passes; registration open</td></tr>
+<tr><td>Website</td><td>omconf.com/future-indirect-fires</td></tr>
+</tbody></table>
+<h3>Key dates and deadlines</h3>
+<ul><li>Mid February 2027: Future Indirect Fires Conference</li></ul>
+<h3>Contacts</h3>
+<p>Contact details are on the event site: <a target="_blank" rel="noopener noreferrer" href="https://omconf.com/future-indirect-fires">omconf.com/future-indirect-fires</a></p>
+<details><summary>Uncertainties</summary>
+<ul><li>No agenda published; cannot confirm sessions on edge AI, cUAS, ISR or DDIL.</li><li>Exhibitor list only partial; no named companies to target.</li><li>Exact dates and venue not stated; location only on request.</li><li>No named speakers or attendees; cannot name 2-3 specific people to meet.</li><li>Sponsorship and exhibition package prices not published.</li></ul>
+</details>
+<nav><a href="#index">← Event index</a></nav></article></main>
+  </div>
+</div>
+<script>
+
+  const appLayoutEl = document.getElementById("appLayout");
+  const toggleIndexBtn = document.getElementById("toggleIndexBtn");
+  const toggleCalendarBtn = document.getElementById("toggleCalendarBtn");
+  const paneResizer = document.getElementById("paneResizer");
+  const eventsPaneEl = document.querySelector(".events-pane");
+  // Toggle side-by-side panes: each pane's Hide button hides itself, and the remaining bar shows a Show button
+  function updatePaneButtons() {
+    const indexHidden = appLayoutEl.classList.contains("index-hidden");
+    const calendarHidden = appLayoutEl.classList.contains("calendar-hidden");
+
+    toggleCalendarBtn.textContent = indexHidden ? "Show index" : "Hide calendar";
+    toggleCalendarBtn.setAttribute("aria-expanded", String(!indexHidden));
+
+    toggleIndexBtn.textContent = calendarHidden ? "Show calendar" : "Hide index";
+    toggleIndexBtn.setAttribute("aria-expanded", String(!calendarHidden));
+  }
+
+  toggleCalendarBtn.addEventListener("click", () => {
+    if (appLayoutEl.classList.contains("index-hidden")) {
+      appLayoutEl.classList.remove("index-hidden");
+    } else {
+      appLayoutEl.classList.add("calendar-hidden");
+    }
+    updatePaneButtons();
+  });
+
+  toggleIndexBtn.addEventListener("click", () => {
+    if (appLayoutEl.classList.contains("calendar-hidden")) {
+      appLayoutEl.classList.remove("calendar-hidden");
+    } else {
+      appLayoutEl.classList.add("index-hidden");
+    }
+    updatePaneButtons();
+  });
+
+  // Drag to resize split panes
+  paneResizer.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    paneResizer.classList.add("dragging");
+    const startX = e.clientX;
+    const startWidth = eventsPaneEl.getBoundingClientRect().width;
+    const totalWidth = appLayoutEl.getBoundingClientRect().width;
+
+    const onMove = (moveEvent) => {
+      const delta = startX - moveEvent.clientX;
+      const nextWidth = Math.min(Math.max(startWidth + delta, 300), totalWidth * 0.68);
+      eventsPaneEl.style.flexBasis = nextWidth + "px";
+    };
+
+    const onUp = () => {
+      paneResizer.classList.remove("dragging");
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  });
+
+  function revealIndex() {
+    appLayoutEl.classList.remove("index-hidden");
+    updatePaneButtons();
+  }
+
+  // Reveal the target before native fragment navigation, including repeated clicks.
+  document.querySelector(".calendar").addEventListener("click", event => {
+    if (event.target.closest(".event-bar")) revealIndex();
+  });
+  window.addEventListener("hashchange", revealIndex);
+  const today = new Date();
+  const localDate = new Date(today - today.getTimezoneOffset() * 60000);
+  document.getElementById("day-" + localDate.toISOString().slice(0, 10))?.classList.add("today");
+
+  // Countdowns are worked out in the browser, so the file does not change from day to day.
+  document.querySelectorAll(".countdown").forEach(el => {
+    const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const days = Math.round((parse(el.dataset.start) - midnight) / 86400000);
+    const endDays = Math.round((parse(el.dataset.end || el.dataset.start) - midnight) / 86400000);
+    el.textContent = days > 1 ? "starts in " + days + " days" : days === 1 ? "starts tomorrow"
+      : days === 0 ? "starts today" : endDays >= 0 ? "is running now" : "ended " + (-endDays) + " days ago";
+  });
+</script>
+</body></html>
