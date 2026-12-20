@@ -196,7 +196,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_de
  fence_week@sitetracker
-DTSTAMP:20261220T130212Z
+DTSTAMP:20261220T194639Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270205
 SUMMARY:Arctic Defence Week
@@ -204,18 +204,15 @@ LOCATION:Helsinki\, Finland
 URL:https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsin
  ki/arctic-defence-week
 DESCRIPTION:Consider (medium confidence). Arctic Defence Week is an invitat
- ion-only\, four-day programme of curated meetings and company visits in He
- lsinki built around SecD-Day\, which fits the profile's Nordics priority a
- nd its preference for small\, match-made formats\, with the organiser cove
- ring the SecD-Day ticket and up to four nights' accommodation. However\, t
- he 14 December 2026 application deadline has passed\, and no participant l
- ist\, agenda or prices are published\, so no specific Finnish targets can 
- be named. It is worth pursuing only if late applications are still accepte
- d and the organisers can confirm relevant Finnish partners and a technical
-  agenda.\n\nProfile: https://lummelunda.github.io/events/#profile-myhelsin
- ki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_week\
- nWebsite: https://www.myhelsinki.fi/business/key-business-sectors/dual-use
- -helsinki/arctic-defence-week
+ ion-only\, curated programme in Helsinki around SecD-Day\, matching our pr
+ eferred closed format and Nordic geography\, with ticket and accommodation
+  covered. However\, no agenda or participant list confirms access to speci
+ fic Finnish defence buyers or edge-AI topics\, and selection after the pas
+ sed deadline is unconfirmed. Treat as a consider pending selection and mat
+ chmaking details.\n\nProfile: https://lummelunda.github.io/events/#profile
+ -myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defe
+ nce_week\nWebsite: https://www.myhelsinki.fi/business/key-business-sectors
+ /dual-use-helsinki/arctic-defence-week
 END:VEVENT
 BEGIN:VEVENT
 UID:navyleaders_com_navy_tech_seabed_defence@sitetracker
