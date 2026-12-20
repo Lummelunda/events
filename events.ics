@@ -256,20 +256,21 @@ DESCRIPTION:Consider (medium confidence). SecD-Day 2027 puts senior Finnish
 END:VEVENT
 BEGIN:VEVENT
 UID:defenceinwest_se@sitetracker
-DTSTAMP:20261220T192156Z
+DTSTAMP:20261220T193827Z
 DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270206
 SUMMARY:Defence inWest 2027
 LOCATION:Trollhättan\, Sweden
 URL:https://defenceinwest.se
-DESCRIPTION:Consider (medium confidence). Consider attending\, focused on t
- he 5 February matchmaking and the Autonomous Systems track\, and only if p
- re-booked meetings with relevant target organisations can be confirmed. Na
- med Swedish Armed Forces leadership\, SOFF and Volvo Group show relevant d
- ecision-makers\, and Challenge Rooms plus matchmaking offer direct access\
- , but the programme skews to manufacturing and supply-chain SMEs\, exhibit
- ion space is sold out\, and matchmaking registration closes on 22 December
-  2026.\n\nProfile: https://lummelunda.github.io/events/#profile-defenceinw
+DESCRIPTION:Consider (medium confidence). Defence inWest 2027 is a Swedish 
+ regional defence conference with a confirmed autonomous-systems track\, se
+ nior Swedish Armed Forces speakers and pre-arranged matchmaking\, which gi
+ ves a plausible route to UGV and autonomous-vehicle builders. However\, th
+ e core themes and audience skew toward manufacturing and supply-chain SMEs
+ \, exhibition space is sold out\, and the matchmaking registration deadlin
+ e (22 December 2026) is two days away. Worth attending for one targeted da
+ y only if matchmaking can still be secured with relevant autonomy organisa
+ tions.\n\nProfile: https://lummelunda.github.io/events/#profile-defenceinw
  est_se\nWebsite: https://defenceinwest.se
 END:VEVENT
 BEGIN:VEVENT
