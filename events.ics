@@ -324,6 +324,27 @@ DESCRIPTION:Skip (medium confidence). The summit is in London\, a priority
  \nWebsite: https://uk-dais.coriniumintelligence.com/government-uk
 END:VEVENT
 BEGIN:VEVENT
+UID:dsei_co_uk_events_delivering_technology_integrated_force@sitetracker
+DTSTAMP:20261221T155904Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Delivering Technology for the Integrated Force
+LOCATION:London\, United Kingdom
+URL:https://www.dsei.co.uk/events/delivering-technology-integrated-force
+DESCRIPTION:Consider (low confidence). A one-day\, 150+ attendee conference
+  in Central London with named UK MOD leadership on the programme (futures 
+ and force design\, National Armaments Innovation\, the Uncrewed Systems Ce
+ ntre)\, which fits our UK priority geography and target-type decision-make
+ rs. The panel themes of autonomy\, decision advantage and protection touch
+  our cUAS/ISR and edge-data focus\, but no session is described on edge mo
+ del lifecycle\, federated learning or DDIL\, and pass prices\, the full ag
+ enda and any matchmaking mechanism are unpublished. Worth attending if the
+  open questions on price and 1:1 access are answered\; otherwise a targete
+ d one-day visit.\n\nProfile: https://lummelunda.github.io/events/#profile-
+ dsei_co_uk_events_delivering_technology_integrated_force\nWebsite: https:/
+ /www.dsei.co.uk/events/delivering-technology-integrated-force
+END:VEVENT
+BEGIN:VEVENT
 UID:defenceiq_com_events_militaryhelicopter@sitetracker
 DTSTAMP:20261220T204753Z
 DTSTART;VALUE=DATE:20270223
