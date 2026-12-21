@@ -26,21 +26,23 @@ DESCRIPTION:Consider (medium confidence). A one-hour techUK session in Lond
 END:VEVENT
 BEGIN:VEVENT
 UID:defenceiq_com_events_internationalarmouredvehicles@sitetracker
-DTSTAMP:20261221T203536Z
+DTSTAMP:20261221T230739Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270122
 SUMMARY:International Armoured Vehicles 2027
 LOCATION:Farnborough\, United Kingdom
 URL:https://www.defenceiq.com/events-internationalarmouredvehicles
-DESCRIPTION:Consider (high confidence). Consider a targeted 1–2 day visit
- : the event is in the UK and brings senior military\, programme owners and
-  many named target primes and OEMs\, with an Emerging Technologies track o
- n AI and autonomy moving to operational capability. However\, the programm
- e is armoured-vehicle-centric\, the detailed agenda and full attendee list
-  are unpublished\, and the standard pass is GBP 2\,599 + VAT with no publi
- shed matchmaking or SME rate.\n\nProfile: https://lummelunda.github.io/eve
- nts/#profile-defenceiq_com_events_internationalarmouredvehicles\nWebsite: 
- https://www.defenceiq.com/events-internationalarmouredvehicles
+DESCRIPTION:Consider (medium confidence). IAV 2027 sits in the UK\, a prior
+ ity geography\, with a strong audience of UK MoD\, British Army digital an
+ d equipment leaders\, DSTL\, NATO bodies and OEMs such as BAE Systems Häg
+ glunds\, QinetiQ and Patria\, plus an Emerging Technologies track on AI an
+ d autonomy. Topics are only partial (AI and cUAS at programme level\, no e
+ dge-ML or model-lifecycle track)\, there is no pre-booked matchmaking\, an
+ d the standard pass is GBP 2\,599 plus VAT\, so attendance depends on secu
+ ring the SME rate and pre-arranging meetings with named targets.\n\nProfil
+ e: https://lummelunda.github.io/events/#profile-defenceiq_com_events_inter
+ nationalarmouredvehicles\nWebsite: https://www.defenceiq.com/events-intern
+ ationalarmouredvehicles
 END:VEVENT
 BEGIN:VEVENT
 UID:spaceconference_eu@sitetracker
@@ -65,23 +67,24 @@ END:VEVENT
 BEGIN:VEVENT
 UID:smgconferences_com_defence_uk_conference_maritime_reconnaissance@sitetr
  acker
-DTSTAMP:20261221T203645Z
+DTSTAMP:20261221T230739Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270128
 SUMMARY:Maritime Reconnaissance and Surveillance Technology
 LOCATION:London\, United Kingdom
 URL:https://www.smgconferences.com/defence/uk/conference/Maritime-Reconnais
  sance
-DESCRIPTION:Consider (medium confidence). A two-day London conference in a 
- priority geography whose maritime ISR\, uncrewed-systems and surveillance 
- tracks overlap with our ISR and unmanned-fleet focus\, with watchlist prim
- es Leonardo\, Rheinmetall and Kongsberg Satellite Services present as spon
- sors or exhibitors. However\, no Tier 1/2 target organisation is confirmed
- \, the published tracks name no edge AI\, model-lifecycle or DDIL content\
- , and pass prices\, attendee figures and any matchmaking service are unpub
- lished.\n\nProfile: https://lummelunda.github.io/events/#profile-smgconfer
- ences_com_defence_uk_conference_maritime_reconnaissance\nWebsite: https://
- www.smgconferences.com/defence/uk/conference/Maritime-Reconnaissance
+DESCRIPTION:Consider (high confidence). This London maritime ISR conference
+  puts named serving officers and government officials from the UK\, Nordic
+  and EU operational organisations on the programme\, which matches the tar
+ get customer types in priority geographies. Topic fit is only partial: ses
+ sions cover maritime and space ISR\, swarming and uncrewed systems\, but n
+ ot edge AI\, model lifecycle\, OTA updates or DDIL. With a GBP 2\,598 stan
+ dard rate\, no matchmaking or demo slots and no DE&S or Dstl speaker liste
+ d\, attendance depends on pre-arranging meetings with specific named speak
+ ers.\n\nProfile: https://lummelunda.github.io/events/#profile-smgconferenc
+ es_com_defence_uk_conference_maritime_reconnaissance\nWebsite: https://www
+ .smgconferences.com/defence/uk/conference/Maritime-Reconnaissance
 END:VEVENT
 BEGIN:VEVENT
 UID:cityforum_co_uk_event_2027_digital_policing_summit@sitetracker
