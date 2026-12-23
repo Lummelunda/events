@@ -45,6 +45,27 @@ DESCRIPTION:Consider (medium confidence). IAV 2027 sits in the UK\, a prior
  ationalarmouredvehicles
 END:VEVENT
 BEGIN:VEVENT
+UID:smgconferences_com_defence_europe_conference_mobile_deployable_communic
+ ations@sitetracker
+DTSTAMP:20261223T102704Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270127
+SUMMARY:Mobile Deployable Communications 2027
+LOCATION:Budapest\, Hungary
+URL:https://www.smgconferences.com/defence/europe/conference/mobile-deploya
+ ble-communications
+DESCRIPTION:Consider (medium confidence). Consider attending only if you ca
+ n pre-arrange meetings with the named buyers. The speaker roster includes 
+ UK MOD\, British Army CAIN/Dismounted Situational Awareness\, DSTL\, EDA a
+ nd NATO C2COE\, and Thales is a Gold Sponsor\, so target customers and a T
+ ier 3 target are present. But the programme is communications/CIS/SATCOM-f
+ ocused\, access is informal networking only\, and the £2\,598 standard ra
+ te is high without attendee numbers or matchmaking.\n\nProfile: https://lu
+ mmelunda.github.io/events/#profile-smgconferences_com_defence_europe_confe
+ rence_mobile_deployable_communications\nWebsite: https://www.smgconference
+ s.com/defence/europe/conference/mobile-deployable-communications
+END:VEVENT
+BEGIN:VEVENT
 UID:spaceconference_eu@sitetracker
 DTSTAMP:20261221T221813Z
 DTSTART;VALUE=DATE:20270126
