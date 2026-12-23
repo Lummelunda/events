@@ -592,6 +592,26 @@ DESCRIPTION:Consider (medium confidence). BEDEX 2027 is a large Brussels de
  ://www.bedex.brussels/en
 END:VEVENT
 BEGIN:VEVENT
+UID:smgconferences_com_defence_uk_conference_counter_uas_europe@sitetracker
+DTSTAMP:20261223T100152Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270416
+SUMMARY:Counter UAS Technology Europe 2027
+LOCATION:London\, United Kingdom
+URL:https://www.smgconferences.com/defence/uk/conference/counter-uas-europe
+DESCRIPTION:Go (medium confidence). Counter UAS Technology Europe 2027 is a
+  strong fit: its London programme covers cUAS\, sensor fusion\, AI/autonom
+ y in the kill chain and counter-swarm\, and its speaker list includes prio
+ rity targets such as FMV\, FOI\, DSTL\, UK MOD\, EDA and NCI Agency\, with
+  Terma as a Gold Sponsor. The main caveats are the high industry rate (£3
+ \,197-3\,597 for three days) and the absence of stated pre-booked matchmak
+ ing\, so attendance should be targeted at named speakers and the networkin
+ g reception rather than a booth.\n\nProfile: https://lummelunda.github.io/
+ events/#profile-smgconferences_com_defence_uk_conference_counter_uas_europ
+ e\nWebsite: https://www.smgconferences.com/defence/uk/conference/counter-u
+ as-europe
+END:VEVENT
+BEGIN:VEVENT
 UID:defenceexpo_se@sitetracker
 DTSTAMP:20261221T221813Z
 DTSTART;VALUE=DATE:20270413
