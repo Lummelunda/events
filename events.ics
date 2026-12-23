@@ -372,6 +372,24 @@ DESCRIPTION:Consider (medium confidence). The summit is in London\, a prior
  ais.coriniumintelligence.com/government-uk
 END:VEVENT
 BEGIN:VEVENT
+UID:dgi_wbresearch_com@sitetracker
+DTSTAMP:20261223T104440Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270226
+SUMMARY:Defence Geospatial Intelligence (DGI) 2027
+LOCATION:London\, United Kingdom
+URL:https://dgi.wbresearch.com
+DESCRIPTION:Consider (high confidence). DGI 2027 is a large London geospati
+ al intelligence conference with a strong target audience and ecosystem: UK
+  MoD ISR and defence intelligence leaders\, NATO and EU speakers\, and BAE
+  Systems as a Premium Sponsor. However\, the programme is GEOINT-focused w
+ ith no published agenda confirming edge AI\, federated learning or model l
+ ifecycle content\, and vendor passes cost £3\,999–£4\,699 plus VAT for
+  a three-day event. Worth considering only if pre-booked meetings with UK 
+ MoD or BAE Systems can be secured.\n\nProfile: https://lummelunda.github.i
+ o/events/#profile-dgi_wbresearch_com\nWebsite: https://dgi.wbresearch.com
+END:VEVENT
+BEGIN:VEVENT
 UID:dsei_co_uk_events_delivering_technology_integrated_force@sitetracker
 DTSTAMP:20261221T203536Z
 DTSTART;VALUE=DATE:20270223
