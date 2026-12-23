@@ -26,23 +26,22 @@ DESCRIPTION:Consider (medium confidence). A one-hour techUK session in Lond
 END:VEVENT
 BEGIN:VEVENT
 UID:defenceiq_com_events_internationalarmouredvehicles@sitetracker
-DTSTAMP:20261221T230739Z
+DTSTAMP:20261223T180239Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270122
 SUMMARY:International Armoured Vehicles 2027
 LOCATION:Farnborough\, United Kingdom
 URL:https://www.defenceiq.com/events-internationalarmouredvehicles
-DESCRIPTION:Consider (medium confidence). IAV 2027 sits in the UK\, a prior
- ity geography\, with a strong audience of UK MoD\, British Army digital an
- d equipment leaders\, DSTL\, NATO bodies and OEMs such as BAE Systems Häg
- glunds\, QinetiQ and Patria\, plus an Emerging Technologies track on AI an
- d autonomy. Topics are only partial (AI and cUAS at programme level\, no e
- dge-ML or model-lifecycle track)\, there is no pre-booked matchmaking\, an
- d the standard pass is GBP 2\,599 plus VAT\, so attendance depends on secu
- ring the SME rate and pre-arranging meetings with named targets.\n\nProfil
- e: https://lummelunda.github.io/events/#profile-defenceiq_com_events_inter
- nationalarmouredvehicles\nWebsite: https://www.defenceiq.com/events-intern
- ationalarmouredvehicles
+DESCRIPTION:Consider (medium confidence). The event has a strong UK audienc
+ e and ecosystem of target primes and OEMs\, including BAE Systems\, Babcoc
+ k\, QinetiQ\, Thales\, Patria\, Kongsberg\, Nammo and Rheinmetall\, plus B
+ ritish Army and NATO speakers. However\, the AI/autonomy content is operat
+ ional-level rather than edge-ML lifecycle\, there is no pre-booked matchma
+ king\, and the standard pass is costly. Attend only if specific meetings w
+ ith target programme owners can be arranged directly.\n\nProfile: https://
+ lummelunda.github.io/events/#profile-defenceiq_com_events_internationalarm
+ ouredvehicles\nWebsite: https://www.defenceiq.com/events-internationalarmo
+ uredvehicles
 END:VEVENT
 BEGIN:VEVENT
 UID:smgconferences_com_defence_europe_conference_mobile_deployable_communic
