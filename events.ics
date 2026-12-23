@@ -552,6 +552,26 @@ DESCRIPTION:Consider (medium confidence). XPONENTIAL Europe 2027 is a stron
  ial-europe.com
 END:VEVENT
 BEGIN:VEVENT
+UID:droneworldexpo_pl_en@sitetracker
+DTSTAMP:20261223T111825Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270326
+SUMMARY:Drone World Expo 2027
+LOCATION:Warsaw\, Poland
+URL:https://droneworldexpo.pl/en
+DESCRIPTION:Consider (medium confidence). Drone World Expo 2027 is a free\,
+  in-scope (Poland\, EU/NATO Europe) drone trade fair and conference whose 
+ exhibitor sample and civil-drone tracks are adjacent to our UAV/cUAS and e
+ dge-AI focus\, and whose exhibitors could be unlisted OEM discovery candid
+ ates. However\, no defence procurement agencies\, primes or requirement ow
+ ners are named\, the agenda and full exhibitor list are unpublished\, and 
+ the trade-fair format is one the profile treats as a short targeted visit 
+ at most. Worth a low-cost scouting visit only if the organisers confirm de
+ fence/security participation or matchmaking.\n\nProfile: https://lummelund
+ a.github.io/events/#profile-droneworldexpo_pl_en\nWebsite: https://dronewo
+ rldexpo.pl/en
+END:VEVENT
+BEGIN:VEVENT
 UID:smgconferences_com_defence_uk_conference_robotic_autonomous_systems@sit
  etracker
 DTSTAMP:20261221T221813Z
