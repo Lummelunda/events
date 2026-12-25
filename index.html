@@ -43,9 +43,13 @@ a { color: var(--accent); text-decoration: underline; text-decoration-thickness:
 a:hover { color: var(--accent-hover); text-decoration-thickness: 2px }
 a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
 img { vertical-align: middle; max-width: 100% }
-table { display: block; overflow-x: auto; border-collapse: collapse }
-td, th { text-align: left; vertical-align: top; border-bottom: 1px solid var(--index-border); padding: .5em }
-th { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em }
+.table-wrap { overflow-x: auto; margin: 1.75rem 0; border: 1px solid var(--border);
+  border-radius: var(--radius); background: var(--card-bg) }
+table { width: 100%; border-collapse: collapse; font-size: .88em; font-variant-numeric: tabular-nums; text-align: left }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: .7rem 1rem }
+th { font-weight: 550; font-size: .82em; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--muted); background: var(--surface) }
+tbody tr:last-child td { border-bottom: none }
 article tr > :first-child:nth-last-child(2) { width: 25%; overflow-wrap: normal }
 article tr > :first-child:nth-last-child(3) { white-space: nowrap }
 main { container-type: inline-size }
@@ -65,6 +69,7 @@ main:has(article:target) #index { display: none } }
   --hl-green-bg: #dcfce7; --hl-green-text: #14532d;
   --hl-gray-bg: #e5e7eb; --hl-gray-text: #374151;
   --hl-red-bg: #fee2e2; --hl-red-text: #7f1d1d;
+  --card-bg: #ffffff; --radius: 8px;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Menlo, monospace;
   --measure: 64ch;
@@ -79,6 +84,7 @@ main:has(article:target) #index { display: none } }
     --hl-green-bg: rgba(74, 222, 128, 0.16); --hl-green-text: #86efac;
     --hl-gray-bg: rgba(156, 163, 175, 0.18); --hl-gray-text: #d1d5db;
     --hl-red-bg: rgba(248, 113, 113, 0.18); --hl-red-text: #fca5a5;
+    --card-bg: #191c21;
   }
 }
 
@@ -982,7 +988,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 5 blockers open or needing review:</p>
 <ul><li><strong>audience</strong> (open): No target audience, seniority, sectors or expected headcount is stated.</li><li><strong>programme</strong> (open): Only a single presentation by the Director General of UK Border Force is described; no agenda, tracks or timings beyond the one-hour slot.</li><li><strong>participants</strong> (open): The speaker is identified only by role (Director General of UK Border Force), not by name; no sponsors, exhibitors or partners are listed.</li><li><strong>access</strong> (open): Booking is via techUK sign-up, but eligibility (e.g. member-only) and any networking or matchmaking routes are not stated.</li><li><strong>pricing</strong> (open): No price or rate is given for this event.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>12 January 2027, 14:00–15:00 as listed in the event data</td></tr>
 <tr><td>Location</td><td>techUK, 10 St Bride St, London EC4A 4AD, United Kingdom</td></tr>
 <tr><td>Format</td><td>One-hour in-person briefing at techUK London; no attendee or exhibitor numbers given</td></tr>
@@ -990,7 +996,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Organizer</td><td>techUK</td></tr>
 <tr><td>Access</td><td>Booking via techUK sign-up (&#x27;Sign up to book&#x27;)</td></tr>
 <tr><td>Website</td><td>techuk.org/events/digitalisation-and-automation-of-the-uk-border</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>12 January 2027: event, 14:00–15:00</li></ul>
 <p><strong>Deadlines:</strong> No registration or booking deadline is stated.</p>
@@ -1009,7 +1015,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>19-21 January 2027</td></tr>
 <tr><td>Location</td><td>Farnborough International Exhibition Centre, Farnborough, UK</td></tr>
 <tr><td>Format</td><td>In-person; 1,600+ attendees from over 60 nations</td></tr>
@@ -1019,7 +1025,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Brochure describes scheduled networking sessions and structured networking groups (women in defence, SMEs, future leaders), with time and space for private bilateral and business meetings. No pre-booked B2B matchmaking service or event app is advertised. The only invitation-only session listed is the Defence Attaché Reception on Day 2.</td></tr>
 <tr><td>Pricing</td><td>Paid; GBP 2,599 + 20% VAT standard, GBP 599 + VAT military/government; registration open · SME special rate and early-bird deadlines are not published; organiser contact is enquire@defenceiq.com.</td></tr>
 <tr><td>Website</td><td>defenceiq.com/events-internationalarmouredvehicles</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>19-21 January 2027: International Armoured Vehicles 2027</li></ul>
 <p><strong>Deadlines:</strong> No early-bird or discount cut-off dates are published.</p>
@@ -1044,7 +1050,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>audience</strong> (open): Profile given (senior military, government, NATO and industry leaders) but no expected headcount or delegate mix published</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>25-26 January 2027</td></tr>
 <tr><td>Location</td><td>Budapest, Hungary; site lists Intercontinental Budapest, though exact location is withheld until booking approval</td></tr>
 <tr><td>Format</td><td>In-person, two-day conference; 20th annual edition; no attendee or exhibitor numbers published</td></tr>
@@ -1056,7 +1062,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>All registrations are subject to approval by SAE Media Group; the military/government rate requires a working military/government email address and does not apply to industry contractors or reservists · Open; register to attend online, subject to approval</td></tr>
 <tr><td>Pricing</td><td>Standard £2598; Active International Military &amp; Government Personnel Rate £1098; registration subject to approval</td></tr>
 <tr><td>Website</td><td>smgconferences.com/defence/europe/conference/mobile-deployable-communications</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>25-26 January 2027: Mobile Deployable Communications conference, Budapest</li></ul>
 <p><strong>Deadlines:</strong> No registration deadline or early-bird date published</p>
@@ -1078,7 +1084,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 3 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): No detailed agenda, tracks or session topics published; only &#x27;+65 policy panels and keynotes&#x27;.</li><li><strong>participants</strong> (open): Invited speakers and partners are listed, but no exhibitor list and no statement that lists are complete.</li><li><strong>pricing</strong> (open): No pass prices, rates or discounts published.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>26-27 January 2027</td></tr>
 <tr><td>Location</td><td>SQUARE, Brussels</td></tr>
 <tr><td>Format</td><td>Two-day conference at SQUARE, Brussels; +2000 participants, +230 speakers, +65 policy panels and keynotes</td></tr>
@@ -1089,7 +1095,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Registration open via &#x27;REGISTER NOW&#x27;; no eligibility or vetting rules stated · Open — &#x27;REGISTER NOW&#x27; link on homepage</td></tr>
 <tr><td>Pricing</td><td>Registration open via &#x27;REGISTER NOW&#x27;; no pass prices or tiers published</td></tr>
 <tr><td>Website</td><td>spaceconference.eu</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>26-27 January 2027: European Space Conference, SQUARE, Brussels</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or submission deadlines published.</p>
@@ -1110,7 +1116,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>26-27 January 2027.</td></tr>
 <tr><td>Location</td><td>Exact event location is withheld for security and released after booking is confirmed and approved along with a hotel booking form. The page separately lists Marriott Hotel Regents Park, 128 King Henry&#x27;s Road, London NW3 3ST, as the hotel.</td></tr>
 <tr><td>Format</td><td>Two-day conference in London; no attendee or exhibitor numbers stated.</td></tr>
@@ -1120,7 +1126,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Agenda lists briefings, two panel discussions, sponsor-reserved sessions and networking lunches and coffee breaks; no technical demonstration or trial slots. No pre-booked B2B matchmaking or event app is advertised; networking is through lunches, coffee breaks and the exhibition.</td></tr>
 <tr><td>Pricing</td><td>Booking page lists Standard GBP 2,598; Active International Military and Government Personnel GBP 1,098; Host Nation Military and Government VIP ticket free on application. Military/government rates require a working military or government email, exclude industry contractors and reservists, and all registrations are subject to SAE Media Group approval.</td></tr>
 <tr><td>Website</td><td>smgconferences.com/defence/uk/conference/Maritime-Reconnaissance</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>26-27 January 2027: Conference takes place in London.</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadlines are stated.</p>
@@ -1145,7 +1151,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>Wednesday 27 January 2027, 9:30am start; listed as ending 6:30pm GMT.</td></tr>
 <tr><td>Location</td><td>BT - One Braham, Braham Street, London, UK.</td></tr>
 <tr><td>Format</td><td>One-day in-person summit; no attendee or exhibitor numbers given.</td></tr>
@@ -1157,7 +1163,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Who should attend: police leaders and members of relevant departments, PCCs, officials from relevant government departments and agencies, technology companies working with or wishing to partner with the Police, and other law enforcement industry specialists. · Open: industry places can be purchased online; public sector places are complimentary by registering interest with Rachel Wilson.</td></tr>
 <tr><td>Pricing</td><td>Industry tickets £350-£650 + VAT by company size; public sector places complimentary by email.</td></tr>
 <tr><td>Website</td><td>cityforum.co.uk event page for the 2027 Digital Policing Summit.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-01-27: 2027 Digital Policing Summit, 9:30am start, BT - One Braham, London.</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or booking deadlines are given.</p>
@@ -1179,7 +1185,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 4 blockers open or needing review:</p>
 <ul><li><strong>audience</strong> (open): Only techUK members and industry partners are named; no headcount, seniority or sector mix is given.</li><li><strong>participants</strong> (open): The speaker is named, but no sponsor, exhibitor or partner list is published.</li><li><strong>access</strong> (open): No registration route, status or admission rules are stated beyond the reference to briefing techUK members.</li><li><strong>pricing</strong> (open): No prices or rates are given.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>28 January 2027, 10:00–11:30 as listed in the event data.</td></tr>
 <tr><td>Location</td><td>London, United Kingdom, and online.</td></tr>
 <tr><td>Format</td><td>Hybrid: in-person in London and online; no attendee or exhibitor numbers given.</td></tr>
@@ -1190,7 +1196,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Audience</td><td>techUK members, including industry partners looking to support the MOD&#x27;s digitalisation agenda.</td></tr>
 <tr><td>Access</td><td>Described as a session in which AVM Ola Fashade will brief techUK members; no further eligibility or vetting rules stated.</td></tr>
 <tr><td>Website</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command">https://www.techuk.org/events/ai-and-digitalisation-for-defence-avm-ola-fashade-cyber-and-specialist-operations-command</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-01-28: Event, 10:00–11:30, London and online.</li></ul>
 <p><strong>Deadlines:</strong> No registration or booking deadline is given.</p>
@@ -1211,7 +1217,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>28-29 January 2027</td></tr>
 <tr><td>Location</td><td>Trondheim Maritime Senter (Nyhavna), Skippergata 14, Trondheim, Norway.</td></tr>
 <tr><td>Format</td><td>Two-day in-person event with conference, workshop and demonstration; no attendee or exhibitor numbers given</td></tr>
@@ -1221,7 +1227,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Official page uses a request-an-invitation form; a public Hoopla ticket page and the AHK delegation package indicate routes in beyond the invitation form.</td></tr>
 <tr><td>Pricing</td><td>A public ticket listing for Dark Drones 2027 exists on Hoopla, but the official page still uses a request-an-invitation form and publishes no standalone ticket price or deadline. AHK Norwegen offers a business delegation tour (27-29 Jan) including both days, two dinners and local transport at NOK 12,959.20 excl. VAT for members or NOK 14,399 excl. VAT for non-members.</td></tr>
 <tr><td>Website</td><td><a target="_blank" rel="noopener noreferrer" href="https://oceanautonomy.no/dark-drones">https://oceanautonomy.no/dark-drones</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-01-28: Dark Drones conference day in Trondheim</li><li>2027-01-29: Demo Day at Nyhavna pier, Trondheim</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or submission deadlines are published.</p>
@@ -1245,7 +1251,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 4 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Only the conference theme is given; no agenda, tracks or session topics are published.</li><li><strong>participants</strong> (open): Three named speakers are listed, but no sponsors, exhibitors or partner lists and no indication of completeness.</li><li><strong>access</strong> (open): A registration link is provided, but eligibility rules and networking or matchmaking routes are not described.</li><li><strong>pricing</strong> (open): No pass prices or special rates are given.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>28 January 2027</td></tr>
 <tr><td>Location</td><td>Brussels</td></tr>
 <tr><td>Speakers / leadership</td><td><details class="long-fact"><summary>Kaja Kallas; André Denk; <span class="more-toggle">+1 more</span><span class="less-toggle">Show less</span></summary><ul><li>Kaja Kallas, Head of the European Defence Agency and EU High Representative for Foreign Affairs and Security Policy</li><li>André Denk, Chief Executive of the European Defence Agency</li><li>Andrius Kubilius, EU Commissioner for Defence and Space</li></ul></details></td></tr>
@@ -1253,7 +1259,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Audience</td><td>Ministers of Defence, senior EU Member State representatives, EU institutions, NATO, Ukraine and European defence industry leaders</td></tr>
 <tr><td>Access</td><td>Registration open via the b2match link on the event page</td></tr>
 <tr><td>Website</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.eda.europa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conference">https://www.eda.europa.eu/news-and-events/events/2027/01/28/default-calendar/eda-annual-conference</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-01-28: EDA Annual Conference 2027 in Brussels</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadlines are given.</p>
@@ -1273,7 +1279,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Only a link to a preliminary programme PDF is given; no agenda, tracks or session topics are described on the page.</li><li><strong>participants</strong> (open): No speakers, sponsors, exhibitors or institutional partners are named.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>28 January 2027</td></tr>
 <tr><td>Location</td><td>Stockholm, Sweden</td></tr>
 <tr><td>Format</td><td>In-person seminar; last year over 150 company representatives from nearly 100 small and medium-sized companies</td></tr>
@@ -1283,7 +1289,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>The event is also open to non-members · Registration open via the sign-up link</td></tr>
 <tr><td>Pricing</td><td>SOFF member 1 700 kr excl. VAT; other company 3 400 kr excl. VAT; registration open</td></tr>
 <tr><td>Website</td><td>soff.se/event/forsvarsentreprenorsdagen-2027</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-01-28: Försvarsentreprenörsdagen 2027 in Stockholm</li></ul>
 <p><strong>Deadlines:</strong> No registration deadline or early-bird date is given.</p>
@@ -1305,7 +1311,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 3 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Agenda and speakers are still to be confirmed; only the session themes are described.</li><li><strong>participants</strong> (open): No speakers, sponsors, exhibitors or institutional partners are named yet.</li><li><strong>pricing</strong> (open): No ticket prices or rates are listed.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>29 January 2027, 09:00-13:00.</td></tr>
 <tr><td>Location</td><td>techUK, 10 St Bride St, London EC4A 4AD, United Kingdom.</td></tr>
 <tr><td>Format</td><td>In-person session; no attendee or exhibitor numbers given.</td></tr>
@@ -1315,7 +1321,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Technology companies of all sizes; public sector attendees (government bodies, local authorities, NHS organisations or other publicly funded services) can book using an access code obtained from the team. · Tickets available to book; public sector booking requires an access code.</td></tr>
 <tr><td>Pricing</td><td>Tickets available; public sector attendees book with an access code; prices not listed.</td></tr>
 <tr><td>Website</td><td>techuk.org event page for the Home Office Digital quarterly session.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>29 January 2027: Home Office Digital quarterly session, 09:00-13:00, techUK London.</li></ul>
 <p><strong>Deadlines:</strong> No registration or booking deadline is given.</p>
@@ -1337,7 +1343,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 3 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): No agenda, tracks or session topics published; the site only says the week is built around SecD-Day with curated visits and meetings.</li><li><strong>participants</strong> (open): No named speakers, sponsors, exhibitors or institutional partners are listed; only the SecD-Day organiser PIA is named.</li><li><strong>pricing</strong> (open): No pass prices or rates published; the site only says selected participants get a SecD-Day ticket and up to four nights&#x27; accommodation covered, with travel self-funded.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>1–4 February 2027; SecD-Day Conference &amp; Exhibition takes place 2–3 February 2027.</td></tr>
 <tr><td>Location</td><td>Helsinki, Finland; no specific venue or hall is named.</td></tr>
 <tr><td>Format</td><td>In-person in Helsinki, built around SecD-Day; the Helsinki region has over 200 dual-use companies and startups raised around €1.1 billion by June 2026 (Tesi, 2026).</td></tr>
@@ -1348,7 +1354,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>We applied before the registration deadline through the event registration form.</td></tr>
 <tr><td>Pricing</td><td>No pass prices published; selected participants get a SecD-Day ticket and up to four nights&#x27; accommodation covered.</td></tr>
 <tr><td>Website</td><td>myhelsinki.fi Arctic Defence Week page; SecD-Day at secd-day.messukeskus.com.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>1–4 February 2027: Arctic Defence Week in Helsinki.</li><li>2–3 February 2027: SecD-Day Conference &amp; Exhibition.</li></ul>
 <p><strong>Deadlines:</strong> The only deadline given is Monday 14 December 2026 for applications, which has already passed; no upcoming registration deadline is listed.</p>
@@ -1372,7 +1378,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>audience</strong> (open): Target profile described (naval personnel, military representatives, defence industry, undersea security specialists) but no expected headcount or attendee mix</li><li><strong>pricing</strong> (open): No pass types or prices published</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>2–4 February 2027</td></tr>
 <tr><td>Location</td><td>Gothenburg, Sweden; no specific venue named</td></tr>
 <tr><td>Format</td><td>In-person conference with dedicated exhibition; fourth edition; attendee, nation and exhibitor figures not published</td></tr>
@@ -1383,7 +1389,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open to naval personnel, military representatives and stakeholders from the maritime and defence sectors; no vetting rules stated · Open: &#x27;Register for the event&#x27;</td></tr>
 <tr><td>Pricing</td><td>Registration open; no pass types or prices published</td></tr>
 <tr><td>Website</td><td>navyleaders.com/navy-tech-seabed-defence</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2–4 February 2027: Navy Tech &amp; Seabed Defence 2027 takes place in Gothenburg, Sweden</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or speaking-application deadlines published</p>
@@ -1403,7 +1409,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>audience</strong> (open): Sectors and target group are described (defence, security, space and aviation companies, authorities, decision-makers), but no expected visitor numbers or mix are given.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>2–3 February 2027; opening hours Tue 2 Feb 9 am–5 pm, Wed 3 Feb 9 am–4 pm.</td></tr>
 <tr><td>Location</td><td>Helsinki Expo and Convention Centre (Messukeskus), Helsinki, Finland.</td></tr>
 <tr><td>Format</td><td>Two-day in-person conference and exhibition; exhibition area over 17,000 m², more than doubled; over 300 exhibiting companies.</td></tr>
@@ -1415,7 +1421,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Registration required for all; Messukeskus verifies registrants belong to the event&#x27;s target group; security control checks entry pass and valid ID, carry-on items screened. · Open; registration and ticket sales for 2027 are open.</td></tr>
 <tr><td>Pricing</td><td>Tickets €200 Early Bird (until 31 October 2026) / €250 regular; free for public authorities, students and media; registration open.</td></tr>
 <tr><td>Website</td><td>secd-day.messukeskus.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2–3 February 2027: SecD-Day 2027 conference and exhibition, Helsinki Expo and Convention Centre.</li></ul>
 <h3>Contacts</h3>
@@ -1435,7 +1441,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>3–5 February 2027, three days.</td></tr>
 <tr><td>Location</td><td>Nova Arena, Innovatum District, Trollhättan, Sweden.</td></tr>
 <tr><td>Format</td><td>In-person conference with exhibition, matchmaking and hackathon; approximately 40 exhibition spaces.</td></tr>
@@ -1447,7 +1453,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open to defence, industry, government, academia and innovation environments, with separate registration categories for students, press and media, politics and invited speakers. · Open via the online registration form; exhibition spaces are fully booked.</td></tr>
 <tr><td>Pricing</td><td>Paid, SEK 695–1,695 excl. VAT; registration open; exhibition spaces fully booked.</td></tr>
 <tr><td>Website</td><td>defenceinwest.se</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2 February 2027: Space Sweden Summit at Lilla Nova and joint Welcome Reception.</li><li>3–5 February 2027: Defence inWest 2027 conference days.</li><li>Early January 2027: matchmaking registrants receive further instructions and a link to the next step.</li><li>5 February 2027: organised matchmaking sessions, 09:25–11:45, Lilla Nova.</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadline is published; the only deadline given is matchmaking registration by 22 December 2026, which has passed.</p>
@@ -1474,7 +1480,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): 2027 tracks are outlined (MOD SP Industry Day, Exhibition &amp; Strategic Engagement, conference) but no 2027 session topics or agenda are published.</li><li><strong>participants</strong> (open): No exhibitor list or named sponsors/partners; only 2026 conference speakers are named.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>9-10 February 2027: MOD Special Projects Industry Day on 9 Feb, SDSC-UK Exhibition on 10 Feb.</td></tr>
 <tr><td>Location</td><td>The NEC, Birmingham, United Kingdom.</td></tr>
 <tr><td>Format</td><td>In-person trade event; the 2026 edition convened over 1,300 senior leaders and 90+ specialist exhibitors.</td></tr>
@@ -1486,7 +1492,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Professional and business visitors aged 18+; the Exhibition is open to 5EYES, NATO and NATO Global Partners trade visitors with a genuine interest in defence and security; the MOD SP Industry Day requires security clearance and, for overseas attendees, an MOD sponsor. · Open — register in advance via the SDSC-UK registration portal; there is no onsite registration facility.</td></tr>
 <tr><td>Pricing</td><td>Paid; Exhibition £59.50 + VAT, MOD Industry Day £425 + VAT, exhibitors £381 + VAT; registration open.</td></tr>
 <tr><td>Website</td><td>sdsc-uk.co.uk</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>9-10 February 2027: SDSC-UK 2027 at The NEC, Birmingham.</li><li>22 January 2027: deadline for all MOD Special Projects Industry Day applications (23.59).</li><li>29 January 2027: payment deadline for MOD Industry Day registrations (23.59).</li><li>9 February 2027: SDSC-UK Exhibition registration closing date (23:59).</li></ul>
 <h3>Contacts</h3>
@@ -1507,7 +1513,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 4 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): No 2027 main-conference agenda or session schedule; only core themes and side-event formats are given.</li><li><strong>participants</strong> (open): No named 2027 speakers, sponsors, partners or exhibitors; only unnamed selected partner organizations.</li><li><strong>access</strong> (open): No public registration, admission or vetting rules stated.</li><li><strong>pricing</strong> (open): No pass prices or rates stated.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>February 12–14, 2027</td></tr>
 <tr><td>Location</td><td>Hotel Bayerischer Hof and Rosewood, Munich</td></tr>
 <tr><td>Format</td><td>In-person; more than 800 senior decision-makers and thought leaders</td></tr>
@@ -1516,7 +1522,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Organizer</td><td>Munich Security Conference (MSC)</td></tr>
 <tr><td>Audience</td><td>Heads of State, ministers, international organizations, business, media, academia, civil society</td></tr>
 <tr><td>Website</td><td>securityconference.org/en/msc</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-02-12 to 2027-02-14: 63rd Munich Security Conference</li></ul>
 <p><strong>Deadlines:</strong> No upcoming registration or early-bird deadline; the side-event application deadline was October 18, 2026.</p>
@@ -1536,7 +1542,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>programme</strong> (open): The agenda is only available via an email-gated download; no session topics or tracks are listed on the pages, only counts of sessions, demos and workshops.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>23-25 February 2027; three-day main conference.</td></tr>
 <tr><td>Location</td><td>Olympia London&#x27;s brand-new International Convention Centre, London, United Kingdom.</td></tr>
 <tr><td>Format</td><td>In-person; 1300+ international attendees, 150+ expert speakers, 80+ senior national delegations, 75+ innovative exhibitors.</td></tr>
@@ -1547,7 +1553,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Free passes are for Military and Geospatial Intelligence Professionals only and not applicable to Solution Providers; all bookings are checked manually and vendors booking military/government or academic tickets will have their tickets cancelled; academic pass registrations are reviewed individually and cancelled if more than 3 academics/students register per pass; reservists pay vendor rates. · Open - register now; reduced rates apply for registrations by Friday 29th January.</td></tr>
 <tr><td>Pricing</td><td>Free passes for military and geospatial intelligence professionals; paid passes £750 to £4,699 plus 20% UK VAT; registration open.</td></tr>
 <tr><td>Website</td><td>dgi.wbresearch.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>23-25 February 2027: DGI 2027 main conference at Olympia London</li><li>Friday 29th January: register by this date to save £700 / secure reduced rates</li></ul>
 <h3>Contacts</h3>
@@ -1568,7 +1574,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>pricing</strong> (open): No pass prices or rates published</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>23-24 February 2027; some sections of the site list 24 February only</td></tr>
 <tr><td>Location</td><td>TOGETHER at 88 Wood Street, London, UK</td></tr>
 <tr><td>Format</td><td>In-person; 500+ attendees, 200+ speakers, 50+ exhibits</td></tr>
@@ -1580,7 +1586,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>No eligibility or vetting rules stated; registration is open via the site · Open — Register Now links on the page</td></tr>
 <tr><td>Pricing</td><td>Registration open; pass prices not published</td></tr>
 <tr><td>Website</td><td>uk-dais.coriniumintelligence.com/government-uk</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>23-24 February 2027: Data, AI &amp; Security Summit UK, London</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadlines published</p>
@@ -1602,7 +1608,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>participants</strong> (open): Four confirmed speakers named (list partial); no sponsors, exhibitors or institutional partners listed.</li><li><strong>pricing</strong> (open): No pass prices or rates shown.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>Tuesday 23 February 2027, 9:00-17:00</td></tr>
 <tr><td>Location</td><td>Central London</td></tr>
 <tr><td>Format</td><td>In-person, one day; 150+ attendees from Mil/Gov, industry and academia</td></tr>
@@ -1613,7 +1619,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open to Mil/Gov, industry and academia; aims to give UK industry, particularly SMEs, access to opportunities · Open — Register Now link provided</td></tr>
 <tr><td>Pricing</td><td>Registration open via Register Now; no pass prices shown</td></tr>
 <tr><td>Website</td><td><a target="_blank" rel="noopener noreferrer" href="https://www.dsei.co.uk/events/delivering-technology-integrated-force">https://www.dsei.co.uk/events/delivering-technology-integrated-force</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-02-23: Event, 9:00-17:00, Central London</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadlines shown.</p>
@@ -1632,7 +1638,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>23-25 February 2027</td></tr>
 <tr><td>Location</td><td>Novotel London West, Hammersmith, London, United Kingdom</td></tr>
 <tr><td>Format</td><td>In-person; 700+ attendees from 50+ nations; 26th annual edition</td></tr>
@@ -1644,7 +1650,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open registration; military and government discounted rates apply to serving military officers and government personnel only, with contractors, ex-military and universities not eligible, and all such passes subject to internal final approval · Open; register and pay by Friday 29 January 2027 for the early rate</td></tr>
 <tr><td>Pricing</td><td>Conference Pass £2,649 early / £2,849 standard, plus 20% UK VAT; registration open</td></tr>
 <tr><td>Website</td><td>defenceiq.com/events-militaryhelicopter</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>29 January 2027: early booking deadline for the Conference Pass (payment must be received by this date)</li><li>23-25 February 2027: International Military Helicopter 2027, Novotel London West, London</li></ul>
 <h3>Contacts</h3>
@@ -1664,7 +1670,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>24-25 February 2027.</td></tr>
 <tr><td>Location</td><td>ExCeL London, London, United Kingdom.</td></tr>
 <tr><td>Format</td><td>In-person trade event; 120+ sessions across four theatres; 250+ exhibitors.</td></tr>
@@ -1676,7 +1682,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Trade event; under 18s not permitted; government, military and press free after verification; students free on Day 2 from 12:00, exhibition floor only; delegate numbers managed. · Conference Pass and VIP on sale; Expo Pass registration link live; homepage says 2027 registration opens officially in December.</td></tr>
 <tr><td>Pricing</td><td>Expo free; Conference £399 + VAT until 13 Jan 2027, then £499; VIP £999; government/military/press free.</td></tr>
 <tr><td>Website</td><td>space-comm.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>13 January 2027: Conference Pass early-bird £399 + VAT ends.</li><li>14 January 2027: Conference Pass full price £499 + VAT begins.</li><li>23 February 2027: ISAM27 co-located conference at ExCeL London.</li><li>24 February 2027: Space-Comm Expo Europe 2027 opens; Ambassador Programme roundtable; Funding for Space; evening networking reception.</li><li>25 February 2027: second show day; student access from 12:00.</li><li>24-25 February 2027: Space-Comm Expo Europe 2027 at ExCeL London.</li></ul>
 <h3>Contacts</h3>
@@ -1697,7 +1703,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>pricing</strong> (open): Visitor and conference ticket prices are not listed; only startups@Enforce Tac stand rent (EUR 620/m² plus VAT) is shown</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>1–3 March 2027</td></tr>
 <tr><td>Location</td><td>Exhibition Centre Nuremberg, Nuremberg, Germany</td></tr>
 <tr><td>Format</td><td>In-person; 2027 around 86,000 m² in ten halls; 2026: 1,400+ exhibitors, 26,500 visitors</td></tr>
@@ -1709,7 +1715,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Trade visitors only; admission restricted to police/military authorities, armed forces, intelligence, ministries, procurement, industry with demonstrable security/defence focus, research/academia; 18+; primarily NATO/EU/EEA; visitors from EU/German arms-embargo countries excluded · Open; tickets sold exclusively online; every registration individually reviewed, review may take up to ten days</td></tr>
 <tr><td>Pricing</td><td>Paid; online ticket shop open; conference ticket shop open; visitor and conference prices not listed</td></tr>
 <tr><td>Website</td><td>enforcetac.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>1–3 March 2027: Enforce Tac 2027</li><li>1–2 March 2027: Enforce Tac Conference</li><li>25–28 February 2027: assembly/build-up</li><li>3–5 March 2027: dismantling</li><li>1 March 2027: German-Nordic Defence Industry Dialogue; European Police Trainers Conference</li><li>2 March 2027: DHPol weapons/protective equipment conference; Forum Tactical Medicine; Special Operations Forum; UAV DACH Defence meeting</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadlines are listed; build-up and dismantling dates are published</p>
@@ -1731,7 +1737,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Zones are named and described, but no conference agenda, session topics or timings are published</li><li><strong>pricing</strong> (open): No visitor pass prices or categories are shown; stand prices are only available on enquiry</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>9-12 March 2027</td></tr>
 <tr><td>Location</td><td>Hanover Fairgrounds (Deutsche Messe), Messegelände, 30521 Hanover, Germany</td></tr>
 <tr><td>Format</td><td>In-person exhibition spanning 130,000 sqm and eight specialized domains; anticipated 35,000 attendees from 60+ countries and 800+ VIP delegates</td></tr>
@@ -1743,7 +1749,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Trade event; visitors must bring valid physical photo ID as security checks are carried out on entry, and companies whose sole or predominant aim is importing goods for immediate resale may not exhibit · Registration appears open: &#x27;Get your visitor pass&#x27; link and Visitor Hub registration process are provided, with badges downloadable about two weeks before the event</td></tr>
 <tr><td>Pricing</td><td>Visitor passes offered via &#x27;Get your visitor pass&#x27;; no prices shown on these pages</td></tr>
 <tr><td>Website</td><td>dsei-germany.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>9-12 March 2027: DSEI Germany 2027 at Hanover Fairgrounds</li><li>Approximately two weeks before the event: badges available to download from the Visitor Hub</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or submission deadlines are given</p>
@@ -1765,7 +1771,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 4 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): An agenda tab exists but no sessions, tracks or topics are listed; only the overall scope is described.</li><li><strong>participants</strong> (open): No speakers, sponsors, exhibitors or institutional partners are named.</li><li><strong>access</strong> (open): No registration, eligibility or vetting information is given.</li><li><strong>pricing</strong> (open): No pass prices or rates are given.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>11-12 March 2027</td></tr>
 <tr><td>Location</td><td>Riga, Latvia</td></tr>
 <tr><td>Format</td><td>Conference, exhibition and live demonstration; rotates yearly among the Baltic capitals</td></tr>
@@ -1773,7 +1779,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Organizer</td><td>Jointly organized by NDIA&#x27;s across all three Baltic states: FSDI Latvia, EDIA (Estonia) and LDSIA (Lithuania)</td></tr>
 <tr><td>Audience</td><td>Regional defence industries, national armed forces and international stakeholders</td></tr>
 <tr><td>Website</td><td><a target="_blank" rel="noopener noreferrer" href="https://baltdefsec.com/">https://baltdefsec.com/</a></td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>11-12 March 2027: BALTDEFSEC 2027 (Baltic Defence and Security 2027), Riga, Latvia</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or submission dates are given.</p>
@@ -1792,7 +1798,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>16–18 March 2027: Tuesday and Wednesday 09:00–16:30, Thursday 09:00–15:00.</td></tr>
 <tr><td>Location</td><td>Farnborough International Exhibition &amp; Conference Centre, Farnborough, Hampshire, GU14 6TQ, United Kingdom.</td></tr>
 <tr><td>Format</td><td>In-person closed event; over 400 world-class suppliers and thousands of approved visitors from the UK and around the world.</td></tr>
@@ -1804,7 +1810,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Closed event: all visitors need Home Office approval and an official work email; applicants must be current employees or agents of listed organisations such as UK police, border agencies, first responders, government departments, military, academia or infrastructure operators; private sector security providers may not be approved. · Open: UK and International Visitor Registration links are live for the 2027 event.</td></tr>
 <tr><td>Pricing</td><td>Free visitor registration, subject to Home Office approval; no general admittance.</td></tr>
 <tr><td>Website</td><td>securityandpolicing.co.uk</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>16–18 March 2027: Security &amp; Policing 2027 at Farnborough International Exhibition &amp; Conference Centre.</li><li>16 March 2027 09:00: event opens; 18 March 2027 15:00: event closes.</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or submission deadlines are published.</p>
@@ -1825,7 +1831,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>16–18 March 2027</td></tr>
 <tr><td>Location</td><td>Messe Düsseldorf, Düsseldorf, Germany</td></tr>
 <tr><td>Format</td><td>In-person; 2026 had 360 exhibitors from 43 countries; 2027 adds a hall and Counter-UAS.</td></tr>
@@ -1837,7 +1843,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Trade visitors; keynotes open to all ticket holders; Standards Forum open to all visitors; German Drone-Defence &amp; Innovation Forum included without separate ticket. · Open; ticket shop for 2027 is open.</td></tr>
 <tr><td>Pricing</td><td>Paid; Day ticket €31, Season ticket €53, Full Conference Pass €849; ticket shop open.</td></tr>
 <tr><td>Website</td><td>xponential-europe.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-03-15: European Drone Forum at the Düsseldorf Exhibition Centre.</li><li>2027-03-16: XPONENTIAL Europe opens; Boris Pistorius and Steffen Bilger open the show.</li><li>2027-03-16 to 2027-03-18: XPONENTIAL Europe 2027 at Messe Düsseldorf.</li><li>2027-03-16: Standards Forum, 12:00–17:00, CCD South Room 16.</li><li>2027-03-17: German Drone-Defence &amp; Innovation Forum.</li><li>2027-03-16 to 2027-03-18: Live Demonstrations daily 10:00–18:00.</li></ul>
 <p><strong>Deadlines:</strong> No registration or early-bird deadline is published.</p>
@@ -1859,7 +1865,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Two conferences named (Industry Science &amp; Business; World Drone Summit) but no agenda, session topics or timings published.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>23-25 March 2027, 10:00-17:00 daily; 2nd edition.</td></tr>
 <tr><td>Location</td><td>Ptak Warsaw Expo, Al. Katowicka 62, 05-830 Nadarzyn, Warsaw, Poland; Hall D.</td></tr>
 <tr><td>Format</td><td>In-person trade fair in Hall D; visitor and exhibitor counts not published.</td></tr>
@@ -1871,7 +1877,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Industry visitors; free entry via online registration. · Open: free ticket registration and exhibitor sign-up available online.</td></tr>
 <tr><td>Pricing</td><td>Free entry; free ticket via online registration (PLN 0).</td></tr>
 <tr><td>Website</td><td>droneworldexpo.pl/en</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>23-25 March 2027: Drone World Expo and both conferences run each day, 10:00-17:00.</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or application deadlines published.</p>
@@ -1891,7 +1897,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>audience</strong> (open): Audience profile and seniority are described, but no expected headcount or attendee mix is given</li><li><strong>pricing</strong> (open): No pass prices are shown; only an early-bird saving of £400 by 8 Jan 2027</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>6-8 April 2027</td></tr>
 <tr><td>Location</td><td>London, United Kingdom; exact venue withheld publicly</td></tr>
 <tr><td>Format</td><td>In-person conference; 10th annual event; no attendee or exhibitor numbers stated</td></tr>
@@ -1903,7 +1909,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Defence community; booking must be confirmed and approved; exact location released after approval · Open; early-bird offer available until 8 Jan 2027</td></tr>
 <tr><td>Pricing</td><td>Paid; early-bird offer saves £400 if registered by 8 Jan 2027; pass prices not shown</td></tr>
 <tr><td>Website</td><td>smgconferences.com/defence/uk/conference/robotic-autonomous-systems</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>2027-04-06 to 2027-04-08: Military Robotics &amp; Autonomous Systems 2027 conference</li><li>2027-01-08: early-bird registration deadline, save £400</li></ul>
 <h3>Contacts</h3>
@@ -1924,7 +1930,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>participants</strong> (open): 2027 sponsors and exhibitors are not published; 2027 conference speakers are listed in the agenda.</li><li><strong>pricing</strong> (open): 2027 pass prices are not published; 2026 rates range from £99 to £2,310 excl VAT.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>6-8 April 2027</td></tr>
 <tr><td>Location</td><td>SEC Event Campus, Glasgow, Scotland</td></tr>
 <tr><td>Format</td><td>Three-day exhibition and conference; UDT 2025 drew more than 1,500 visitors from 40 countries.</td></tr>
@@ -1936,7 +1942,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open to Official Delegations, exhibitors&#x27; guests, UDT Europe VIPs, Ministry of Defence, government visitors, media and trade visitors; registration and security clearance required. · Register interest open for UDT Europe 2027.</td></tr>
 <tr><td>Pricing</td><td>2027 pricing not published; 2026 rates £99 exhibition-only to £2,310 conference pass excl VAT.</td></tr>
 <tr><td>Website</td><td>udt-europe.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>6-8 April 2027: UDT Europe 2027 in Glasgow, Scotland</li></ul>
 <p><strong>Deadlines:</strong> No 2027 registration, early-bird or exhibitor deadlines are published.</p>
@@ -1958,7 +1964,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 2 blockers open or needing review:</p>
 <ul><li><strong>participants</strong> (open): Confirmed 2027 speakers and organizers named; no named sponsors or exhibitors and no complete lists.</li><li><strong>pricing</strong> (open): Early bird tickets mentioned but no prices or rates shown.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>7–8 April 2027; early-arriver dinner on 6 April 2027.</td></tr>
 <tr><td>Location</td><td>Kista Science Tower, Färögatan 33, Kista, Stockholm, Sweden.</td></tr>
 <tr><td>Format</td><td>In-person, startup-style; 2026 sold out with 277 guests from 23 countries; 2027 limited in size.</td></tr>
@@ -1970,7 +1976,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Open to the New Nordic space and defence ecosystem; ticket holders who do not qualify must upgrade or ticket can be voided; no refunds. · Open; early bird registration open now.</td></tr>
 <tr><td>Pricing</td><td>Early bird tickets; registration open; prices not shown.</td></tr>
 <tr><td>Website</td><td>thingstockholm.confetti.events/nordic-space-defence-summit-2027</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>6 April 2027: non-hosted dinner for early arrivers.</li><li>7 April 2027: Kista Space &amp; Defence tour (KSC) side event.</li><li>7–8 April 2027: Nordic Space &amp; Defence Summit 2027.</li></ul>
 <p><strong>Deadlines:</strong> No early-bird or registration deadline stated.</p>
@@ -1992,7 +1998,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 1 blocker open or needing review:</p>
 <ul><li><strong>programme</strong> (open): Only the format is given (conferences, roundtables, pitch sessions, demo zone, recruitment); the conference schedule and session topics are not yet published.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>12-14 April 2027; 12 and 13 April are professional days, 14 April is open to all.</td></tr>
 <tr><td>Location</td><td>Brussels Expo, Halls 6, 7, 9, 11 and 12, Place de Belgique 1, 1020 Brussels, Belgium.</td></tr>
 <tr><td>Format</td><td>In-person; 300 exhibitors and 35+ international delegations; 25,000 m² of exhibition space across 5 halls.</td></tr>
@@ -2003,7 +2009,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>12-13 April strictly reserved for defence and security professionals who can justify a professional activity (delegations, industry, subcontractors, authorities, NGOs, researchers, accredited media, exhibitors&#x27; guests); 14 April open to everyone. Under 16 not admitted on professional days; under 18 admitted on 14 April only with an adult. · Open; registration online only, tickets cannot be purchased on site, and registrations close a few days before the opening.</td></tr>
 <tr><td>Pricing</td><td>Paid, excl. VAT: PRO pass €99 early bird (until 31/01) or €199; VIP pass €450 or €550; online registration only.</td></tr>
 <tr><td>Website</td><td>bedex.brussels</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>12-14 April 2027: BEDEX 2027 exhibition and conference, Brussels Expo.</li><li>Until 31/01: early-bird rate for the PRO and VIP passes (site wording: &#x27;Early Bird - Until 31/01&#x27;).</li><li>A few days before the opening: registrations for BEDEX 2027 definitively closed.</li></ul>
 <nav><a href="#index">← Event index</a></nav></article>
@@ -2021,7 +2027,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>13 April - 15 April 2027</td></tr>
 <tr><td>Location</td><td>London, United Kingdom; exact location not disclosed publicly until booking is approved</td></tr>
 <tr><td>Format</td><td>In-person; 450+ delegates from 45+ nations, 70+ expert speakers, 35+ sponsors and exhibitors</td></tr>
@@ -2033,7 +2039,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>All registrations are subject to approval by SAE Media Group; the military/government rate requires a working military/government email address and does not apply to industry contractors or reservists · Open — &#x27;Register To Attend&#x27; booking page live</td></tr>
 <tr><td>Pricing</td><td>Paid; £3,197-£3,597 standard, military/government £1,297-£1,697; registration open subject to approval</td></tr>
 <tr><td>Website</td><td>smgconferences.com/defence/uk/conference/counter-uas-europe</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>8 January 2027: early-bird booking deadline, save £400</li><li>5 February 2027: second booking price tier (£3,397 / £1,497)</li><li>5 March 2027: third booking price tier (£3,497 / £1,597)</li><li>13-15 April 2027: Focus Day, Day One and Day Two in London</li></ul>
 <h3>Contacts</h3>
@@ -2054,7 +2060,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <p><span class="badge provisional">Provisional</span> 3 blockers open or needing review:</p>
 <ul><li><strong>programme</strong> (open): No agenda, tracks or session topics published; only a two-day exhibition focused on dialogue.</li><li><strong>participants</strong> (open): No named speakers, sponsors or exhibitors; only a link labelled &#x27;Utställarlista 2026&#x27;.</li><li><strong>pricing</strong> (open): Visitor attendance is free for authority representatives, but no exhibitor package prices are published.</li></ul>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>13-14 April 2027, over two days.</td></tr>
 <tr><td>Location</td><td>Magasin 9, Frihamnsgatan 66, 115 56 Stockholm, Sweden.</td></tr>
 <tr><td>Format</td><td>In-person two-day defence exhibition; no attendee or exhibitor numbers given.</td></tr>
@@ -2063,7 +2069,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>Representatives of defence-related government authorities; the exhibition is not open to the general public. Exhibitors must supply products, systems or services to Swedish defence authorities. · Visitor registration &#x27;Anmälan - öppnar i höst&#x27;; exhibitors can submit an interest application via the InvitePeople form.</td></tr>
 <tr><td>Pricing</td><td>Free for defence-authority representatives; advance registration required; not open to the general public.</td></tr>
 <tr><td>Website</td><td>defenceexpo.se</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>13 April 2027: exhibition day 1.</li><li>14 April 2027: exhibition day 2.</li><li>&#x27;Anmälan - öppnar i höst&#x27;: visitor registration opens in autumn (no date given).</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or exhibitor application deadlines given; visitor registration only &#x27;öppnar i höst&#x27;.</p>
@@ -2084,7 +2090,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <h3>Completeness</h3>
 <p>Checklist complete — all blocker keys are closed.</p>
 <h3>Key facts</h3>
-<table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>
 <tr><td>Dates</td><td>Mid February 2027; exact days not stated.</td></tr>
 <tr><td>Location</td><td>United Kingdom; location given only on request or to registered attendees for security reasons.</td></tr>
 <tr><td>Format</td><td>In-person; large exhibition area with shell scheme build, approximately 40 exhibits, space for full vehicle displays.</td></tr>
@@ -2095,7 +2101,7 @@ details.long-fact[open] .less-toggle { display: inline }
 <tr><td>Access</td><td>No admission rules stated; conference location is provided only on request or to registered attendees for security reasons. · Registration open via the site&#x27;s REGISTER link.</td></tr>
 <tr><td>Pricing</td><td>Industry Delegates £1650 + VAT; Mil/Govt Delegates £0; group booking of 3 or more delegates = 10% discount.</td></tr>
 <tr><td>Website</td><td>omconf.com</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Key dates and deadlines</h3>
 <ul><li>Mid February 2027: Future Indirect Fires Conference takes place in the UK.</li></ul>
 <p><strong>Deadlines:</strong> No registration, early-bird or booking deadlines are given.</p>
