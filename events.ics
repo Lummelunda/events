@@ -26,21 +26,23 @@ DESCRIPTION:Provisional (open blockers). Skip (assessment confidence: low).
 END:VEVENT
 BEGIN:VEVENT
 UID:defenceiq_com_events_internationalarmouredvehicles@sitetracker
-DTSTAMP:20261224T233409Z
+DTSTAMP:20261226T130007Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270122
 SUMMARY:International Armoured Vehicles 2027
 LOCATION:Farnborough\, United Kingdom
 URL:https://www.defenceiq.com/events-internationalarmouredvehicles
-DESCRIPTION:Consider (assessment confidence: high). Consider\, not go: the 
- event is in the UK and has a strong defence/OEM audience with named target
- s such as Thales\, Babcock and KNDS\, and the programme touches AI\, auton
- omy and cUAS. However\, there is no pre-booked matchmaking or published sp
- eaking route\, the three-day format and GBP 2\,599 + VAT standard price ar
- e heavy\, and the SME rate and target availability are unconfirmed.\n\nPro
- file: https://lummelunda.github.io/events/#profile-defenceiq_com_events_in
- ternationalarmouredvehicles\nWebsite: https://www.defenceiq.com/events-int
- ernationalarmouredvehicles
+DESCRIPTION:Consider (assessment confidence: high). Consider a targeted 1
+ –2 day visit: the event is in the UK\, draws senior military/government 
+ and armoured-vehicle OEMs\, and named profile targets Patria\, Nammo\, Tha
+ les\, Babcock and KNDS exhibit. The agenda covers AI/autonomy and cUAS but
+  not explicitly edge/federated learning or DDIL\, and there is no organise
+ r-run matchmaking\; access relies on private meeting space\, some exhibito
+ rs' pre-booked 1-on-1s or direct outreach. The standard pass is expensive\
+ , so the call depends on SME/ADS eligibility and confirmed meetings with t
+ argets.\n\nProfile: https://lummelunda.github.io/events/#profile-defenceiq
+ _com_events_internationalarmouredvehicles\nWebsite: https://www.defenceiq.
+ com/events-internationalarmouredvehicles
 END:VEVENT
 BEGIN:VEVENT
 UID:smgconferences_com_defence_europe_conference_mobile_deployable_communic
@@ -240,25 +242,27 @@ END:VEVENT
 BEGIN:VEVENT
 UID:myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_de
  fence_week@sitetracker
-DTSTAMP:20261224T233446Z
+DTSTAMP:20261226T130007Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270205
 SUMMARY:Arctic Defence Week
 LOCATION:Helsinki\, Finland
 URL:https://www.myhelsinki.fi/business/key-business-sectors/dual-use-helsin
  ki/arctic-defence-week
-DESCRIPTION:Provisional (open blockers). Consider (assessment confidence: m
- edium). Arctic Defence Week is an invitation-only programme of curated vis
- its and meetings in Helsinki built around SecD-Day\, in a priority Nordic 
- geography and a defence/dual-use ecosystem spanning sensing\, autonomy and
-  space. The tailored meeting format and covered ticket and accommodation f
- it the profile\, and an application was submitted before the deadline\, bu
- t no named target organisations\, agenda or selection status are confirmed
- . Worth pursuing as a consider pending confirmation of participation and t
- he meeting list.\n\nProfile: https://lummelunda.github.io/events/#profile-
- myhelsinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defen
- ce_week\nWebsite: https://www.myhelsinki.fi/business/key-business-sectors/
- dual-use-helsinki/arctic-defence-week
+DESCRIPTION:Consider (assessment confidence: medium). Arctic Defence Week f
+ its the profile closely: it is an application-only programme of curated vi
+ sits and meetings in Helsinki built around SecD-Day\, whose published prog
+ ramme covers autonomous battlefield technologies\, drones and airspace\, s
+ pace-based ISR\, AI and security\, with named speakers from Patria\, Bitti
+ um\, ICEYE\, Nokia and Vaisala and contributors including the Finnish Defe
+ nce Forces. Helsinki Partners funds the SecD-Day ticket and up to four nig
+ hts' accommodation for selected participants\, so cost and effort are low.
+  The call hinges on one open item: the company applied before the 14 Decem
+ ber 2026 deadline\, but selection and the unpublished side programme are u
+ nconfirmed.\n\nProfile: https://lummelunda.github.io/events/#profile-myhel
+ sinki_fi_business_key_business_sectors_dual_use_helsinki_arctic_defence_we
+ ek\nWebsite: https://www.myhelsinki.fi/business/key-business-sectors/dual-
+ use-helsinki/arctic-defence-week
 END:VEVENT
 BEGIN:VEVENT
 UID:navyleaders_com_navy_tech_seabed_defence@sitetracker
